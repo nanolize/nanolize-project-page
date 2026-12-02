@@ -1,0 +1,19 @@
+{
+  "title": "python-dotenv, nanolized · nanolize",
+  "description": "nanolize rewrote the reader of python-dotenv (Python) with 38.9% fewer source tokens. The nano code passes 9 of 9 frozen behavior checks and answers the same inputs the same way.",
+  "theme": "#050607",
+  "nav": [
+    [
+      "answers",
+      "Answers"
+    ],
+    [
+      "speed",
+      "Speed"
+    ],
+    [
+      "code",
+      "Code"
+    ]
+  ]
+}

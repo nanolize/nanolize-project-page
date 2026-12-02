@@ -1,0 +1,19 @@
+{
+  "title": "httparse, nanolized · nanolize",
+  "description": "nanolize rewrote the parser of httparse (Rust) with 57.8% fewer source tokens. The nano code passes 21 of 21 frozen behavior checks and answers the same inputs the same way.",
+  "theme": "#050607",
+  "nav": [
+    [
+      "answers",
+      "Answers"
+    ],
+    [
+      "speed",
+      "Speed"
+    ],
+    [
+      "code",
+      "Code"
+    ]
+  ]
+}

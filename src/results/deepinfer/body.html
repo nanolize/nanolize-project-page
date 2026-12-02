@@ -1,0 +1,144 @@
+  <section class="rhead">
+    <div class="wrap">
+      <p class="chip"><i></i><a href="../../#repos">Demos</a><span>/</span>DeepInfer</p>
+      <h1 class="h2 grad">DeepInfer serves the full model, no slower.</h1>
+      <p class="sub"><i class="nz">nanolize</i> rewrote 18 of DeepInfer's 25 capabilities and kept the 7 it could not check on the machine at hand. The code it rewrote has 48.1% fewer tokens. The nano code passes 58 of 59 frozen check groups, two more than the original, and decodes the full model on twelve GPUs no slower.</p>
+      <article class="case" data-reveal>
+        <header>
+          <div><h3>DeepInfer</h3><span class="m">Large-scale inference engine for DeepSeek models</span></div>
+          <p class="std"><span class="m">accepted on</span>Serves the full model on 12 GPUs, no slower than the original</p>
+        </header>
+        <div class="figs">
+          <p class="big"><b class="num">−48.1<small>%</small></b><span class="m">tokens of the code open to rewriting</span></p>
+          <div class="sz">
+            <div class="o"><span class="k">original</span><span class="track" style="--w:100%"><i></i></span><b>327,320 tokens</b></div>
+            <div class="nano"><span class="k">nano</span><span class="track" style="--w:51.89%"><i></i></span><b>169,852 tokens</b></div>
+          </div>
+          <ul class="gate">
+            <li><span>Rewritten</span><b class="t">18 of 25 capabilities</b></li>
+            <li><span>Kept as the original</span><b class="t">7 capabilities, 128 files</b></li>
+            <li><span>Behavior check groups pass <small>(original: 56)</small></span><b>58 / 59</b></li>
+          </ul>
+        </div>
+        <div class="rule"></div>
+        <div class="shots viz">
+          <p class="m">The full model, DeepSeek-V4.1-Flash, on 3 nodes of 4 GB200 each</p>
+          <div class="gpus" role="img" aria-label="Twelve GPUs in three groups of four, a group for each node."><span><i></i><i></i><i></i><i></i><em>node 1</em></span><span><i></i><i></i><i></i><i></i><em>node 2</em></span><span><i></i><i></i><i></i><i></i><em>node 3</em></span></div>
+          <p class="m">Decoding steps a second, two runs of each: the mean at the right</p>
+          <div class="rp" style="--lo:74;--hi:82" role="img" aria-label="Decoding steps per second. The original's two runs: 75.245 and 80.62, mean 77.9. The nano code's two runs: 80.82 and 80.942, mean 80.9.">
+            <div class="o"><span class="k">original</span><span class="ax"><i style="--v:75.245"></i><i style="--v:80.62"></i></span><b>77.9</b></div>
+            <div class="n"><span class="k">nano</span><span class="ax"><i style="--v:80.82"></i><i style="--v:80.942"></i></span><b>80.9</b></div>
+            <div class="tk"><span></span><span><em>74</em><em>76</em><em>78</em><em>80</em><em>82</em></span><span></span></div>
+          </div>
+          <ul class="gate">
+            <li><span>Decoding speed against the original, mean of two runs</span><b>+3.8%</b></li>
+            <li><span>Kept files that are byte for byte the original's</span><b>128 / 128</b></li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="rsec" id="hardware" data-reveal>
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2 grad">The full model on twelve GPUs.</h2>
+        <p class="lede">DeepSeek-V4.1-Flash runs on three nodes of four GPUs, with the original and with the nano code, two independent runs of each.</p>
+      </div>
+      <div class="scroll">
+        <table class="rt">
+          <thead><tr><th scope="col">version</th><th scope="col">run 1</th><th scope="col">run 2</th><th scope="col">mean</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">nano</th><td data-l="run 1"><span class="v"><b>80.820</b></span></td><td data-l="run 2"><span class="v"><b>80.942</b></span></td><td data-l="mean"><span class="v"><b class="ok">80.881</b></span></td></tr>
+            <tr><th scope="row">original</th><td data-l="run 1"><span class="v"><b>75.245</b></span></td><td data-l="run 2"><span class="v"><b>80.620</b></span></td><td data-l="mean"><span class="v"><b>77.932</b></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="after">Decoding steps a second. On the mean the nano code decodes 3.8% faster and prefills 0.8% slower. The original's own two runs are 7% apart, so read this as no slower, not as faster.</p>
+
+      <ul class="kv">
+        <li><span class="m">model</span><span>DeepSeek-V4.1-Flash, all 48 weight shards</span></li>
+        <li><span class="m">machines</span><span>3 nodes, 4 NVIDIA GB200 each</span></li>
+        <li><span class="m">parallelism</span><span>EP 12, DP 6, CP 2</span></li>
+        <li><span class="m">load</span><span>8 decoding requests; a context of 2,048 tokens, 1,536 of them cached</span></li>
+        <li><span class="m">measure</span><span>Decoding steps a second over the same window of 54 steps</span></li>
+        <li><span class="m">build</span><span>Each version's native extension is compiled from its own sources</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="rsec" id="checks" data-reveal>
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2 grad">Fifty-nine check groups, frozen first.</h2>
+        <p class="lede">The groups were frozen on the original, where 56 of 59 pass. The nano code passes those 56 and two more. Seven capabilities could not be checked on the machine at hand, and <i class="nz">nanolize</i> kept their original code.</p>
+      </div>
+      <div class="scroll">
+        <table class="rt">
+          <thead><tr><th scope="col">check groups</th><th scope="col">on the original</th><th scope="col">on the nano code</th><th scope="col">groups</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">The same on both</th><td data-l="original"><span class="v"><b class="ok">pass</b></span></td><td data-l="nano"><span class="v"><b class="ok">pass</b></span></td><td data-l="groups">56</td></tr>
+            <tr><th scope="row">Only on the nano code</th><td data-l="original"><span class="bad">fail</span></td><td data-l="nano"><span class="v"><b class="ok">pass</b></span></td><td data-l="groups">2</td></tr>
+            <tr><th scope="row">Failing before and after</th><td data-l="original"><span class="bad">fail</span></td><td data-l="nano"><span class="bad">fail</span></td><td data-l="groups">1</td></tr>
+          </tbody>
+          <tfoot>
+            <tr><th scope="row">All groups</th><td data-l="original">56 / 59</td><td data-l="nano"><span class="v"><b class="ok">58 / 59</b></span></td><td data-l="groups">59</td></tr>
+          </tfoot>
+        </table>
+      </div>
+      <p class="after">Run again in an environment with every dependency installed, the three groups that fail on the original pass on both: 7, 22 and 2 tests.</p>
+
+      <div class="scroll">
+        <table class="rt">
+          <thead><tr><th scope="col">capabilities</th><th scope="col">in the nano repository</th><th scope="col">which</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">18 of 25<span>checks pass</span></th><td data-l="in the nano repository">rewritten</td><td class="w" data-l="which">product, inference, execution, workflows, offline, weights, model, sampling, vision, platform, engine, parallel, kernels, observability, build, bench, eval-gen, eval-score</td></tr>
+            <tr><th scope="row">7 of 25<span>no check here could tell them from their absence</span></th><td data-l="in the nano repository">kept as the original</td><td class="w" data-l="which">structured, speculative, replay, cache, eplb, cuda, ascend</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="after">The original repository's own tests were replayed on the nano code as well. 6 cases fail, all in <code>tests/test_cuda_sync_guards.py</code>: their fixture imports a private helper, <code>_sync_debug_arbiter</code>, that the nano code no longer has.</p>
+    </div>
+  </section>
+
+  <section class="rsec" id="code" data-reveal>
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2 grad">Rewritten where it could be checked.</h2>
+        <p class="lede">128 files are byte for byte the original's. Everything else is 48.1% smaller, and the whole repository 23.8%.</p>
+      </div>
+      <p class="legend m"><span><i></i>nano</span><span class="t"><i></i>full track = the original, bar = tokens left</span></p>
+      <div class="scroll">
+        <table class="rt">
+          <thead><tr><th scope="col">part of the code open to rewriting</th><th scope="col">tokens left</th><th scope="col">tokens, nano over original</th><th scope="col">change</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>deepinfer/model_executor/</code></th><td class="mtc"><span class="mt" style="--w:54.77%"><i></i></span></td><td data-l="tokens"><span class="v"><b>69,068</b><i>126,105</i></span></td><td data-l="change"><span class="v"><b class="ok">−45.2%</b></span></td></tr>
+            <tr><th scope="row"><code>csrc/engine/</code></th><td class="mtc"><span class="mt" style="--w:53.17%"><i></i></span></td><td data-l="tokens"><span class="v"><b>34,338</b><i>64,576</i></span></td><td data-l="change"><span class="v"><b class="ok">−46.8%</b></span></td></tr>
+            <tr><th scope="row"><code>examples/yoco/</code></th><td class="mtc"><span class="mt" style="--w:51.08%"><i></i></span></td><td data-l="tokens"><span class="v"><b>7,762</b><i>15,196</i></span></td><td data-l="change"><span class="v"><b class="ok">−48.9%</b></span></td></tr>
+            <tr><th scope="row"><code>deepinfer/worker/</code></th><td class="mtc"><span class="mt" style="--w:77.33%"><i></i></span></td><td data-l="tokens"><span class="v"><b>23,299</b><i>30,128</i></span></td><td data-l="change"><span class="v"><b class="ok">−22.7%</b></span></td></tr>
+            <tr><th scope="row"><code>deepinfer/hugging_face/</code></th><td class="mtc"><span class="mt" style="--w:57.69%"><i></i></span></td><td data-l="tokens"><span class="v"><b>9,011</b><i>15,620</i></span></td><td data-l="change"><span class="v"><b class="ok">−42.3%</b></span></td></tr>
+            <tr><th scope="row"><code>deepinfer/engine/</code></th><td class="mtc"><span class="mt" style="--w:73.02%"><i></i></span></td><td data-l="tokens"><span class="v"><b>14,367</b><i>19,676</i></span></td><td data-l="change"><span class="v"><b class="ok">−27.0%</b></span></td></tr>
+            <tr><th scope="row"><code>deepinfer/ve/</code></th><td class="mtc"><span class="mt" style="--w:56.99%"><i></i></span></td><td data-l="tokens"><span class="v"><b>6,417</b><i>11,259</i></span></td><td data-l="change"><span class="v"><b class="ok">−43.0%</b></span></td></tr>
+            <tr><th scope="row"><code>deepinfer/_C/</code></th><td class="mtc"><span class="mt" style="--w:53.31%"><i></i></span></td><td data-l="tokens"><span class="v"><b>4,473</b><i>8,390</i></span></td><td data-l="change"><span class="v"><b class="ok">−46.7%</b></span></td></tr>
+            <tr><th scope="row"><code>examples/benchmark.py</code></th><td class="mtc"><span class="mt" style="--w:64.87%"><i></i></span></td><td data-l="tokens"><span class="v"><b>4,603</b><i>7,096</i></span></td><td data-l="change"><span class="v"><b class="ok">−35.1%</b></span></td></tr>
+            <tr><th scope="row"><code>eval/hle/</code></th><td class="mtc"><span class="mt" style="--w:1.07%"><i></i></span></td><td data-l="tokens"><span class="v"><b>23</b><i>2,152</i></span></td><td data-l="change"><span class="v"><b class="ok">−98.9%</b></span></td></tr>
+          </tbody>
+          <tfoot>
+            <tr><th scope="row">All code open to rewriting</th><td class="mtc"><span class="mt" style="--w:51.89%"><i></i></span></td><td data-l="tokens"><span class="v"><b>169,852</b><i>327,320</i></span></td><td data-l="change"><span class="v"><b class="ok">−48.1%</b></span></td></tr>
+          </tfoot>
+        </table>
+      </div>
+      <p class="after">The parts that shrank most. The AIME, GPQA and HLE benchmarks now share one runner and one scoring module, which is why <code>eval/hle/</code> is nearly empty.</p>
+
+      <ul class="kv">
+        <li><span class="m">open to rewriting</span><span>327,320 to 169,852 tokens <em>(−48.1%)</em></span></li>
+        <li><span class="m">whole repository</span><span>661,760 to 504,292 tokens <em>(−23.8%)</em></span></li>
+        <li><span class="m">kept byte for byte</span><span>128 files <em>(60 of them the TileLang operators for Ascend and CUDA, 158,322 tokens)</em></span></li>
+        <li><span class="m">source lines</span><span>58,844 to 43,244 <em>(−26.5%)</em></span></li>
+        <li><span class="m">agent</span><span>GPT-6.2 Astra, xhigh effort, as controller, author and test designer</span></li>
+        <li><span class="m">frozen first</span><span>59 check groups; 31 tests for 11 capabilities were designed for this rewrite</span></li>
+        <li><span class="m">repairs</span><span>5 in parallel, after the first full comparison found 6 groups regressed</span></li>
+      </ul>
+      <p class="src"><a class="ln" href="https://github.com/deepseek-ai/DeepInfer" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#gh"/></svg>deepseek-ai/DeepInfer</a> at commit a679bb8.</p>
+    </div>
+  </section>

@@ -1,0 +1,19 @@
+{
+  "title": "rea, nanolized · nanolize",
+  "description": "nanolize kept one capability of rea, the reader of executable headers, and rewrote it with 53.9% fewer source tokens. The nano code passes 5 of 5 frozen behavior check groups and reads ELF, PE, Mach-O and universal binaries as the original does.",
+  "theme": "#050607",
+  "nav": [
+    [
+      "executables",
+      "Executables"
+    ],
+    [
+      "checks",
+      "Checks"
+    ],
+    [
+      "code",
+      "Code"
+    ]
+  ]
+}

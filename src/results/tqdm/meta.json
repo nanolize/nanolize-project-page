@@ -1,0 +1,19 @@
+{
+  "title": "tqdm, nanolized · nanolize",
+  "description": "nanolize rewrote the core of tqdm of tqdm (Python) with 28.6% fewer source tokens. The nano code passes 25 of 25 frozen behavior checks and answers the same inputs the same way.",
+  "theme": "#050607",
+  "nav": [
+    [
+      "answers",
+      "Answers"
+    ],
+    [
+      "speed",
+      "Speed"
+    ],
+    [
+      "code",
+      "Code"
+    ]
+  ]
+}
