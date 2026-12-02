@@ -27,7 +27,7 @@ next build.
 | `dev/versions.py`, `dev/build.py` | The build. Its first lines say what it reads and writes. |
 | `index.html`, `results/<repository>/index.html` | The built pages. Each is one self-contained file: its styles, scripts and fonts are inside it. |
 | `results/<repository>/img/` | The pictures, films and demo scripts of that repository's page. They are not built: the one copy is here, where it is served from. |
-| `film/` | The film of the page (75 seconds), in three sizes (1080p, 720p, 480p). The page takes the size that fits the window and the connection; `film/README.md` says how the files are encoded. |
+| `film/` | The film of the page (100 seconds), in three sizes (1080p, 720p, 480p). The page takes the size that fits the window and the connection; `film/README.md` says how the files are encoded. |
 
 ## Notes
 
