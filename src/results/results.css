@@ -194,3 +194,20 @@ figure{margin:0}
 .cs-out.two>div{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0}
 .cs-out.two .k{color:var(--ink-3)}
 @media (max-width:640px){.cs-out.two{grid-template-columns:minmax(0,1fr)}}
+
+/* a chart of two series over the same steps (the repositories that train: detectron2, accelerate): the original's
+   values as a broad grey line, the nano code's as a thin green one with a dot at each value, on top of it */
+.lcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px);max-width:1080px;margin:clamp(30px,4vw,52px) auto 0}
+.lcs.one{grid-template-columns:minmax(0,1fr);max-width:720px}
+.lc{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:clamp(14px,1.8vw,20px)}
+.lc svg{display:block;width:100%;height:auto;overflow:visible}
+.lc .grid{stroke:var(--line-2);stroke-width:1}
+.lc text{font-family:var(--mono);font-size:10.5px;fill:var(--ink-3)}
+.lc .o{fill:none;stroke:var(--mute);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.lc .n{fill:none;stroke:var(--green);stroke-width:1.5;stroke-linejoin:round}
+.lc circle{fill:var(--green)}
+.lc figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;margin-top:12px}
+.lc figcaption b{font-weight:var(--w-medium);color:var(--ink-2)}
+.lc figcaption span{color:var(--green)}
+.lcs+.legend,.legend+.lcs{margin-top:clamp(16px,2vw,24px)}
+@media (max-width:759px){.lcs{grid-template-columns:minmax(0,1fr)}}

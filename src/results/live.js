@@ -3,7 +3,8 @@
    Nothing here is needed to read a frame: without it the pictures stand at their middle, the first question stands
    answered, and the two frames that run code show the figures they showed before.
      [data-swp]   two renders of one view under a line that can be dragged (an <input type=range> over the picture,
-                  so it also answers to the keyboard); buttons choose the method and the view.
+                  so it also answers to the keyboard); buttons choose the method and the view (nerfstudio), or the
+                  model and the photograph (detectron2, where the page also counts the pixels in which the two differ).
      [data-chat]  recorded questions and the two programs' recorded answers, written out side by side, word by word.
      [data-rx]    the same small React app twice, on the original react package and on the rewritten one. What is done
                   in one is done in the other, and after each step the two documents are compared.
@@ -34,8 +35,19 @@
     range.addEventListener('pointerdown', hold); range.addEventListener('keydown', hold);
     root.addEventListener('click', e => { const b = e.target.closest('button[data-m],button[data-v]'); if (!b) return;
       if (b.dataset.m) { m = b.dataset.m; press(ms, b); } else { v = b.dataset.v; press(vs, b); }
-      $$('img[data-k]', root).forEach(i => { i.src = `${at}${m}-${v}-${i.dataset.k}.webp`; i.alt = alt[i.dataset.k].replace('%m', psnr[m][2]); });
-      root.querySelector('[data-p=o]').textContent = psnr[m][0]; root.querySelector('[data-p=n]').textContent = psnr[m][1]; });
+      const p = psnr[m + '-' + v] || psnr[m];      // the figures and names of this method on this view, or of the method on every view
+      $$('img[data-k]', root).forEach(i => { i.src = i.dataset.per === 'v' ? `${at}${v}-${i.dataset.k}.webp` : `${at}${m}-${v}-${i.dataset.k}.webp`; i.alt = alt[i.dataset.k].replace('%m', p[2]).replace('%p', p[3] || ''); });      // data-per="v": a picture of the view alone, the same for every method
+      root.querySelector('[data-p=o]').textContent = p[0]; root.querySelector('[data-p=n]').textContent = p[1]; });
+    /* canvas[data-diff] (detectron2): the pixels in which the two pictures under the line differ, white on black, and
+       how many they are, counted here from the pictures as this page shows them. Where the browser will not let a
+       page read its pictures (a page opened from a file), the count the experiment found stays. */
+    const cv = root.querySelector('canvas[data-diff]'), told = root.querySelector('[data-d]'), none = root.querySelector('[data-same]'), pair = ['orig', 'nano'].map(k => view.querySelector(`img[data-k=${k}]`));
+    const diff = () => { const [a, b] = pair; if (!(a.complete && b.complete && a.naturalWidth && a.naturalWidth === b.naturalWidth && a.naturalHeight === b.naturalHeight)) return;
+      try { const w = a.naturalWidth, h = a.naturalHeight, px = i => { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.drawImage(i, 0, 0); return g.getImageData(0, 0, w, h).data; };
+        const p = px(a), q = px(b); cv.width = w; cv.height = h; const g = cv.getContext('2d'), out = g.createImageData(w, h), o = out.data; let d = 0;
+        for (let k = 0; k < p.length; k += 4) { const x = p[k] !== q[k] || p[k + 1] !== q[k + 1] || p[k + 2] !== q[k + 2]; if (x) d++; o[k] = o[k + 1] = o[k + 2] = x ? 255 : 0; o[k + 3] = 255; }
+        g.putImageData(out, 0, 0); told.textContent = `${n(d)} of ${n(w * h)}`; none.hidden = d > 0; } catch (e) {} };
+    if (cv) { pair.forEach(i => i.addEventListener('load', diff)); diff(); }
     if (!still) view.classList.add('auto');
   });
 
