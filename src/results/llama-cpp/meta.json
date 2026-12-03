@@ -1,6 +1,6 @@
 {
   "title": "llama.cpp, nanolized · nanolize",
-  "description": "nanolize kept the core of llama.cpp (C++) and rewrote the library's own source: 68.2% fewer source tokens in the repository. The nano code passes 104 of 104 frozen behavior checks and answers the same inputs the same way.",
+  "description": "nanolize rewrote llama.cpp's own library source of llama.cpp (C++) with 28.7% fewer source tokens. The nano code passes 104 of 104 frozen behavior checks and answers the same inputs the same way.",
   "theme": "#050607",
   "nav": [
     [
