@@ -1,6 +1,6 @@
 {
   "title": "rea, nanolized · nanolize",
-  "description": "nanolize kept one capability of rea, the reader of executable headers, and rewrote it: 96.9% fewer source tokens in the repository. The nano code passes 8 of 8 frozen behavior check groups and reads ELF, PE, Mach-O and universal binaries as the original does.",
+  "description": "nanolize kept the core of rea, with the modules that read executable headers, and rewrote it: 96.9% fewer source tokens in the repository. The nano code passes 8 of 8 frozen behavior check groups and reads ELF, PE, Mach-O and universal binaries as the original does.",
   "theme": "#050607",
   "nav": [
     [

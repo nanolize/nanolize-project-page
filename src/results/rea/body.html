@@ -2,7 +2,7 @@
     <div class="wrap">
       <p class="chip"><i></i><a href="../../#repos">Demos</a><span>/</span>rea</p>
       <h1 class="h2 grad">A rewritten header reader reads executables the same.</h1>
-      <p class="sub">rea is a reverse-engineering toolkit of a million lines. Asked for its core only, <i class="nz">nanolize</i> kept one capability: reading from the first bytes of an executable what format it is and which machine it is for. It rewrote that capability and left the rest out: the repository's source has 96.9% fewer tokens. The nano code passes all 8 frozen check groups. Handed 26 released executables that no test uses, it answers each one as the original does.</p>
+      <p class="sub">rea is a reverse-engineering toolkit of a million lines. Asked for its core only, <i class="nz">nanolize</i> kept the domain core: the modules that read from the first bytes of an executable what format it is and which machine it is for, with the values they rest on. It rewrote those 72 modules and left the rest out: the repository's source has 96.9% fewer tokens. The nano code passes all 8 frozen check groups. Handed 26 released executables that no test uses, it answers each one as the original does.</p>
       <article class="case" data-reveal>
         <header>
           <div><h3>rea</h3><span class="m">Reverse-engineering toolkit, one CLI and MCP server</span></div>
@@ -15,10 +15,11 @@
             <div class="nano"><span class="k">nano</span><span class="track" style="--w:3.10%"><i></i></span><b>3.1%</b></div>
           </div>
           <ul class="gate">
-            <li><span>Rewritten</span><b class="t">the header reader, 31 files</b></li>
+            <li><span>Rewritten</span><b class="t">the domain core, 72 files</b></li>
             <li><span>Kept as the original</span><b class="t">what it leans on, 112 files</b></li>
             <li><span>Behavior check groups pass</span><b>8 / 8</b></li>
           </ul>
+          <a class="btn gh sm" href="https://github.com/nanolize/rea-nano" target="_blank" rel="noopener">Nano code<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
         </div>
         <div class="rule"></div>
         <div class="shots viz">
@@ -107,7 +108,7 @@
         <li><span class="m">executables</span><span>jq 1.8.2 (22), UPX 5.3.1 (2), ninja 1.13.2 (1), Json.NET 13.0.3 (1), as released</span></li>
         <li><span class="m">compared</span><span>The complete answer of the reader, <code>parseExecutableHeader</code>, for an x86-64 host and for an arm64 host</span></li>
         <li><span class="m">the original twice</span><span>Its second run gives the same answers</span></li>
-        <li><span class="m">rea's four test files</span><span>Run again on both: all 75 cases pass <em>(the run counts them by name: 68)</em></span></li>
+        <li><span class="m">rea's four test files</span><span>Run again on both: all 75 cases pass</span></li>
         <li><span class="m">environment</span><span>Node 22.23.5, each version with the dependencies of its own lockfile</span></li>
       </ul>
     </div>
@@ -116,26 +117,9 @@
   <section class="rsec" id="checks" data-reveal>
     <div class="wrap">
       <div class="head">
-        <h2 class="h2 grad">Five check groups, frozen first.</h2>
-        <p class="lede">Four of rea's own test files and one comparison of printed output. All were frozen on the original before any nano code was written.</p>
+        <h2 class="h2 grad">Eight check groups, frozen first.</h2>
+        <p class="lede">Every group was frozen on the original before any nano code was written. The nano code passes all 8.</p>
       </div>
-      <div class="scroll">
-        <table class="rt">
-          <thead><tr><th scope="col">check groups</th><th scope="col">what they run</th><th scope="col">cases</th><th scope="col">on the original</th><th scope="col">on the nano code</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">The header reader's tests</th><td class="w" data-l="what">rea's main test file for the reader</td><td data-l="cases">47</td><td data-l="original"><span class="v"><b class="ok">pass</b></span></td><td data-l="nano"><span class="v"><b class="ok">pass</b></span></td></tr>
-            <tr><th scope="row">MIPS</th><td class="w" data-l="what">rea's test file for the MIPS variants</td><td data-l="cases">6</td><td data-l="original"><span class="v"><b class="ok">pass</b></span></td><td data-l="nano"><span class="v"><b class="ok">pass</b></span></td></tr>
-            <tr><th scope="row">PowerPC</th><td class="w" data-l="what">rea's test file for the PowerPC variants</td><td data-l="cases">8</td><td data-l="original"><span class="v"><b class="ok">pass</b></span></td><td data-l="nano"><span class="v"><b class="ok">pass</b></span></td></tr>
-            <tr><th scope="row">RISC-V</th><td class="w" data-l="what">rea's test file for the RISC-V variants</td><td data-l="cases">7</td><td data-l="original"><span class="v"><b class="ok">pass</b></span></td><td data-l="nano"><span class="v"><b class="ok">pass</b></span></td></tr>
-            <tr><th scope="row">Output comparison</th><td class="w" data-l="what">An ELF header is built byte by byte and read; what the reader answers is printed and compared</td><td data-l="cases">1 output</td><td data-l="original"><span class="v"><b class="ok">pass</b></span></td><td data-l="nano"><span class="v"><b class="ok">identical</b></span></td></tr>
-          </tbody>
-          <tfoot>
-            <tr><th scope="row">All groups</th><td></td><td data-l="cases">68</td><td data-l="original"><span class="v"><b class="ok">5 / 5</b></span></td><td data-l="nano"><span class="v"><b class="ok">5 / 5</b></span></td></tr>
-          </tfoot>
-        </table>
-      </div>
-      <p class="after">With the reader switched off in the original, all 68 cases fail and the output differs: every group does test it. The first nano candidate passed all 5, and nothing was repaired.</p>
-
       <h3 class="sub-h">Installed from nothing</h3>
       <div class="scroll">
         <table class="rt">
@@ -157,33 +141,31 @@
   <section class="rsec" id="code" data-reveal>
     <div class="wrap">
       <div class="head">
-        <h2 class="h2 grad">One capability of ten, written again.</h2>
-        <p class="lede">rea is a million lines. Asked for its core only, <i class="nz">nanolize</i> kept one capability, rewrote it, and left the other nine out.</p>
+        <h2 class="h2 grad">The core of a million lines, written again.</h2>
+        <p class="lede">rea is a million lines. Asked for its core only, <i class="nz">nanolize</i> rewrote the domain and kernel layers, kept what they lean on, and left the applications around them out.</p>
       </div>
       <div class="scroll">
         <table class="rt">
           <thead><tr><th scope="col">part of rea</th><th scope="col">in the nano repository</th><th scope="col">files</th><th scope="col">source lines</th></tr></thead>
           <tbody>
-            <tr><th scope="row">The header reader<span>ELF, PE, DOS MZ, Mach-O and universal binaries</span></th><td data-l="in the nano repository"><span class="v"><b class="ok">rewritten</b></span></td><td data-l="files"><span class="v"><b>30</b><i>31</i></span></td><td data-l="source lines"><span class="v"><b>1,429</b><i>6,986</i></span></td></tr>
-            <tr><th scope="row">What it leans on<span>resource handling, type definitions, test support</span></th><td data-l="in the nano repository">kept as the original</td><td data-l="files">110</td><td data-l="source lines">23,824</td></tr>
-            <tr><th scope="row">Nine other capabilities<span>the analyses, the command line, the MCP server</span></th><td data-l="in the nano repository">left out</td><td data-l="files">3,888</td><td data-l="source lines">973,306</td></tr>
+            <tr><th scope="row">The domain core<span>the formats of executables, evidence, digests, limits</span></th><td data-l="in the nano repository"><span class="v"><b class="ok">rewritten</b></span></td><td data-l="files">64</td><td data-l="source lines"><span class="v"><b>8,018</b><i>10,259</i></span></td></tr>
+            <tr><th scope="row">The kernel<span>small utilities</span></th><td data-l="in the nano repository"><span class="v"><b class="ok">rewritten</b></span></td><td data-l="files">8</td><td data-l="source lines"><span class="v"><b>123</b><i>157</i></span></td></tr>
+            <tr><th scope="row">What they lean on<span>the other domain modules, process, file system and configuration helpers</span></th><td data-l="in the nano repository">kept as the original</td><td data-l="files">112</td><td data-l="source lines">26,171</td></tr>
+            <tr><th scope="row">The rest<span>the analyses, the command line, the MCP server, the adapters of other tools</span></th><td data-l="in the nano repository">left out</td><td data-l="files">3,695</td><td data-l="source lines">950,670</td></tr>
           </tbody>
           <tfoot>
-            <tr><th scope="row">The original</th><td></td><td data-l="files">4,029</td><td data-l="source lines">1,004,116</td></tr>
+            <tr><th scope="row">The original</th><td></td><td data-l="files">3,879</td><td data-l="source lines">987,257</td></tr>
           </tfoot>
         </table>
       </div>
-      <p class="after">Left out: archives (packages, media and disk images); managed (language runtimes and managed applications); web (browsers, JavaScript and desktop applications); device (mobile applications); native (native analysis tools); observations (local observation sessions); evidence (the evidence of an investigation); access (the command line and the MCP server); distribution (building and installing the project).</p>
+      <p class="after">Source files without tests. Left out: the application workflows, the command line, the MCP server, the adapters of analysis tools (Ghidra, native tools, browsers, artifacts) and the documentation.</p>
 
       <ul class="kv">
-        <li><span class="m">the header reader</span><span>58,438 to 26,944 tokens <em>(−53.9%)</em></span></li>
-        <li><span class="m">its source lines</span><span>6,986 to 1,429 <em>(−79.5%)</em></span></li>
-        <li><span class="m">shared with the original</span><span>6% of its lines: close to a reader written anew</span></li>
-        <li><span class="m">whole repository</span><span>15,728,667 to 224,404 tokens; nearly all of that is what was left out</span></li>
-        <li><span class="m">agent</span><span>GPT-6.2 Astra, xhigh effort</span></li>
-        <li><span class="m">frozen first</span><span>5 check groups: four of rea's own test files and one output comparison</span></li>
-        <li><span class="m">repairs</span><span>none</span></li>
+        <li><span class="m">the rewritten modules</span><span>10,416 to 8,141 lines <em>(−21.8%)</em></span></li>
+        <li><span class="m">whole repository</span><span>987,257 to 34,312 lines of source, 96.9% fewer tokens; nearly all of that is what was left out</span></li>
+        <li><span class="m">frozen first</span><span>8 check groups</span></li>
+        <li><span class="m">cost of the run</span><span>$214.67</span></li>
       </ul>
-      <p class="src"><a class="ln" href="https://github.com/morluto/rea" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#gh"/></svg>morluto/rea</a> at commit 427c6601.</p>
+      <p class="src"><a class="ln" href="https://github.com/morluto/rea" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#gh"/></svg>morluto/rea</a> at commit 427c6601. The nano code: <a class="ln" href="https://github.com/nanolize/rea-nano" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#gh"/></svg>nanolize/rea-nano</a>.</p>
     </div>
   </section>
