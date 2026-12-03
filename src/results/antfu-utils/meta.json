@@ -1,6 +1,6 @@
 {
   "title": "@antfu/utils, nanolized · nanolize",
-  "description": "nanolize rewrote the modules it keeps of @antfu/utils (TypeScript) with 44.5% fewer source tokens. The nano code passes 9 of 9 frozen behavior checks and answers the same inputs the same way.",
+  "description": "nanolize rewrote the modules it keeps of @antfu/utils (TypeScript): 39.9% fewer source tokens in the repository. The nano code passes 18 of 18 frozen behavior checks and answers the same inputs the same way.",
   "theme": "#050607",
   "nav": [
     [

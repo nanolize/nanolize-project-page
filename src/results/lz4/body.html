@@ -2,17 +2,17 @@
     <div class="wrap">
       <p class="chip"><i></i><a href="../../#repos">Demos</a><span>/</span>lz4</p>
       <h1 class="h2 grad">A rewritten lz4 compresses to the same bytes.</h1>
-      <p class="sub">lz4 is C code. <i class="nz">nanolize</i> rewrote the block compressor with 45.4% fewer tokens. The nano code passes all 7 frozen behavior checks and all 9 performance criteria of the run, and answers 6 of 6 inputs tried here exactly as the original does.</p>
+      <p class="sub">lz4 is C code. <i class="nz">nanolize</i> kept the block compressor and rewrote it: the repository's source has 57.6% fewer tokens. The nano code passes all 31 frozen behavior checks, and answers 6 of 6 inputs tried here exactly as the original does.</p>
       <article class="case" data-reveal>
         <header>
           <div><h3>lz4</h3><span class="m">Lossless compression library</span></div>
           <p class="std"><span class="m">accepted on</span>Compresses the same input to the same bytes</p>
         </header>
         <div class="figs">
-          <p class="big"><b class="num">−45.4<small>%</small></b><span class="m">tokens of source code in the block compressor</span></p>
+          <p class="big"><b class="num">−57.6<small>%</small></b><span class="m">tokens of source code in the repository</span></p>
           <div class="sz">
-            <div class="o"><span class="k">original</span><span class="track" style="--w:100%"><i></i></span><b>44,287 tokens</b></div>
-            <div class="nano"><span class="k">nano</span><span class="track" style="--w:54.56%"><i></i></span><b>24,165 tokens</b></div>
+            <div class="o"><span class="k">original</span><span class="track" style="--w:100%"><i></i></span><b>100%</b></div>
+            <div class="nano"><span class="k">nano</span><span class="track" style="--w:42.40%"><i></i></span><b>42.4%</b></div>
           </div>
           <ul class="gate">
             <li><span>Written again</span><b class="t">2 files</b></li>
@@ -20,7 +20,7 @@
             <li><span>Left out of this edition</span><b class="t">11 files</b></li>
             <li><span>Tests the run designed</span><b class="t">3 files</b></li>
             <li><span>Written in</span><b class="t">C</b></li>
-            <li><span>Behavior checks pass</span><b>7 / 7</b></li>
+            <li><span>Behavior checks pass</span><b>31 / 31</b></li>
           </ul>
         </div>
         <div class="rule"></div>
@@ -54,6 +54,7 @@
           </ul>
         </div>
       </article>
+      <p class="after asof">The size and the checks above are the technical report's. Everything else on this page was measured on a nano code of lz4 with 45.4% fewer tokens in the block compressor, which passes 7 behavior checks.</p>
     </div>
   </section>
 

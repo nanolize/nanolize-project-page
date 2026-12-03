@@ -2,22 +2,22 @@
     <div class="wrap">
       <p class="chip"><i></i><a href="../../#repos">Demos</a><span>/</span>React</p>
       <h1 class="h2 grad">A rewritten react package passes React's own tests.</h1>
-      <p class="sub">Asked for the core of React only, <i class="nz">nanolize</i> took the react package: the JSX runtime and the public API that every component imports. It rewrote the package with 27.9% fewer tokens and kept the renderers under it as they were. The nano code passes all 47 frozen check groups and builds with React's own build. On every test of the kept packages, run afterwards, all 6,625 cases give the original's result once three left-out packages are put back.</p>
+      <p class="sub">Asked for the core of React only, <i class="nz">nanolize</i> took the react package: the JSX runtime and the public API that every component imports. It rewrote the package and kept the renderers under it as they were: the repository's source has 68.5% fewer tokens. The nano code passes all 52 frozen check groups and builds with React's own build. On every test of the kept packages, run afterwards, all 6,625 cases give the original's result once three left-out packages are put back.</p>
       <article class="case" data-reveal>
         <header>
           <div><h3>React</h3><span class="m">The library for web and native user interfaces</span></div>
           <p class="std"><span class="m">accepted on</span>React's own tests and React's own build</p>
         </header>
         <div class="figs">
-          <p class="big"><b class="num">−27.9<small>%</small></b><span class="m">tokens of source code in the react package</span></p>
+          <p class="big"><b class="num">−68.5<small>%</small></b><span class="m">tokens of source code in the repository</span></p>
           <div class="sz">
-            <div class="o"><span class="k">original</span><span class="track" style="--w:100%"><i></i></span><b>34,246 tokens</b></div>
-            <div class="nano"><span class="k">nano</span><span class="track" style="--w:72.14%"><i></i></span><b>24,706 tokens</b></div>
+            <div class="o"><span class="k">original</span><span class="track" style="--w:100%"><i></i></span><b>100%</b></div>
+            <div class="nano"><span class="k">nano</span><span class="track" style="--w:31.50%"><i></i></span><b>31.5%</b></div>
           </div>
           <ul class="gate">
             <li><span>Rewritten</span><b class="t">the react package, 52 files</b></li>
             <li><span>Kept as the original</span><b class="t">what it runs on, 945 files</b></li>
-            <li><span>Behavior check groups pass</span><b>47 / 47</b></li>
+            <li><span>Behavior check groups pass</span><b>52 / 52</b></li>
           </ul>
         </div>
         <div class="rule"></div>
@@ -52,6 +52,7 @@
           </ul>
         </div>
       </article>
+      <p class="after asof">The size and the checks above are the technical report's. Everything else on this page was measured on a nano code of React with 27.9% fewer tokens in the react package, which passes 47 check groups.</p>
     </div>
   </section>
 

@@ -2,22 +2,22 @@
     <div class="wrap">
       <p class="chip"><i></i><a href="../../#repos">Demos</a><span>/</span>DeepInfer</p>
       <h1 class="h2 grad">DeepInfer serves the full model, no slower.</h1>
-      <p class="sub"><i class="nz">nanolize</i> rewrote 18 of DeepInfer's 25 capabilities and kept the 7 it could not check on the machine at hand. The code it rewrote has 48.1% fewer tokens. The nano code passes 58 of 59 frozen check groups, two more than the original, and decodes the full model on twelve GPUs no slower.</p>
+      <p class="sub"><i class="nz">nanolize</i> rewrote 18 of DeepInfer's 25 capabilities and kept the 7 it could not check on the machine at hand. The code it rewrote has 19.8% fewer tokens. The nano code passes all 47 frozen check groups that pass on the original, and decodes the full model on twelve GPUs no slower.</p>
       <article class="case" data-reveal>
         <header>
           <div><h3>DeepInfer</h3><span class="m">Large-scale inference engine for DeepSeek models</span></div>
           <p class="std"><span class="m">accepted on</span>Serves the full model on 12 GPUs, no slower than the original</p>
         </header>
         <div class="figs">
-          <p class="big"><b class="num">−48.1<small>%</small></b><span class="m">tokens of the code open to rewriting</span></p>
+          <p class="big"><b class="num">−19.8<small>%</small></b><span class="m">tokens of the code open to rewriting</span></p>
           <div class="sz">
-            <div class="o"><span class="k">original</span><span class="track" style="--w:100%"><i></i></span><b>327,320 tokens</b></div>
-            <div class="nano"><span class="k">nano</span><span class="track" style="--w:51.89%"><i></i></span><b>169,852 tokens</b></div>
+            <div class="o"><span class="k">original</span><span class="track" style="--w:100%"><i></i></span><b>100%</b></div>
+            <div class="nano"><span class="k">nano</span><span class="track" style="--w:80.20%"><i></i></span><b>80.2%</b></div>
           </div>
           <ul class="gate">
             <li><span>Rewritten</span><b class="t">18 of 25 capabilities</b></li>
             <li><span>Kept as the original</span><b class="t">7 capabilities, 128 files</b></li>
-            <li><span>Behavior check groups pass <small>(original: 56)</small></span><b>58 / 59</b></li>
+            <li><span>Behavior check groups pass <small>(3 more fail on both)</small></span><b>47 / 47</b></li>
           </ul>
         </div>
         <div class="rule"></div>
@@ -36,6 +36,7 @@
           </ul>
         </div>
       </article>
+      <p class="after asof">The size and the checks above are the technical report's. Everything else on this page was measured on a nano code of DeepInfer with 48.1% fewer tokens in the code open to rewriting, which passes 58 of 59 check groups, two more than the original.</p>
     </div>
   </section>
 

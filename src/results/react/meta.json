@@ -1,6 +1,6 @@
 {
   "title": "React, nanolized · nanolize",
-  "description": "nanolize rewrote the react package of React with 27.9% fewer source tokens and kept the renderers under it. The nano code passes 47 of 47 frozen behavior check groups, 1,068 cases of React's own tests, and builds with React's own build.",
+  "description": "nanolize rewrote the react package of React and kept the renderers under it: 68.5% fewer source tokens in the repository. The nano code passes 52 of 52 frozen behavior check groups and builds with React's own build.",
   "theme": "#050607",
   "nav": [
     [

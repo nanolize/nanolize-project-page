@@ -89,8 +89,8 @@ button{font:inherit;color:inherit}
    The phase line is centred on its dot, like a credit: the dot stands on the middle of the measure, the
    repository's name ends at its left and the phase begins at its right, so a longer phase does not push the
    name. The rows are a readout (medium weight, 13px) of six cells: the name, the bar, then each figure in a
-   cell of its own, set right, with its word in the next, set left, so that the 382 of "382 behavior checks"
-   stands over the 382 of "96 / 382 pass" and the units stand under one another. The names start on one edge of
+   cell of its own, set right, with its word in the next, set left, so that the 222 of "222 behavior checks"
+   stands over the 222 of "96 / 222 pass" and the units stand under one another. The names start on one edge of
    the measure, and no figure shifts while it counts. The phase is neutral and turns green only when the nano
    code is delivered. A version's script sets #orb-phase, #orb-lines, #orb-checks and the width of #orb-bar, and
    adds .still to #cmp in a frozen scene, where no colour may be on its way. The star version's also sets, once
@@ -100,8 +100,8 @@ button{font:inherit;color:inherit}
    row shows a dash in the figure's place, without its word (never a zero: nothing has failed), and the word
    comes in softly with the first figure.
    Under 760px a row is two lines: the name and the figures above, the bar below, the whole measure wide, so
-   that the two bars can be compared on one scale. On a phone (under 520px) the type is a size smaller, "382
-   behavior checks" is "382 checks", and the phase line has the name on the left edge and the phase on the
+   that the two bars can be compared on one scale. On a phone (under 520px) the type is a size smaller, "222
+   behavior checks" is "222 checks", and the phase line has the name on the left edge and the phase on the
    right one, with no dot: half the measure is too short there for the longest phase. Under 360px the phase
    line is a size smaller still and the cells are closer, so that "more-itertools" and "running the behavior
    checks" share a line. */
@@ -111,12 +111,12 @@ button{font:inherit;color:inherit}
 .cmp .ph i{font-style:normal;color:var(--ink-3)}
 .cmp .ph .pz{text-transform:uppercase}
 .cmp.done .ph .pz{color:var(--green)}
-.cmp .row{display:grid;grid-template-columns:4.9em minmax(0,1fr) 3.8em 3.75em 6.5em 9.3em;align-items:center;column-gap:.62em;white-space:nowrap;font-weight:var(--w-medium);font-size:var(--text-3);line-height:1.35}
+.cmp .row{display:grid;grid-template-columns:4.9em minmax(0,1fr) 4.5em 3.75em 6.5em 9.3em;align-items:center;column-gap:.62em;white-space:nowrap;font-weight:var(--w-medium);font-size:var(--text-3);line-height:1.35}
 .cmp .k{font-weight:var(--w-regular);font-size:var(--text-1);letter-spacing:var(--tracking-wide);text-transform:uppercase}
 .cmp .bar{display:block;height:3px;margin-inline:8px;border-radius:99px}
 .cmp .bar i{display:block;height:100%;width:100%;border-radius:99px;background:var(--mute)}
 .cmp .nano .bar{background:rgba(var(--hi),.07)}
-.cmp .nano .bar i{width:47.4%;background:var(--green-f)}
+.cmp .nano .bar i{width:64.0%;background:var(--green-f)}
 .cmp b{font-weight:inherit;text-align:right;color:var(--ink);transition:color .35s}
 .cmp .nano .k{color:var(--green)}
 .cmp.done .nano b{color:var(--green)}
@@ -124,10 +124,10 @@ button{font:inherit;color:inherit}
 .cmp .nano .u,.cmp .nano .w{transition:opacity .2s}
 .cmp.wait .nano .u,.cmp.idle .nano .w{opacity:0}
 .cmp.still *,.cmp.still .nano *{transition:none}
-@media (max-width:759px){.cmp .row{grid-template-columns:minmax(0,1fr) 3.8em 3.75em 6.5em 9.3em;row-gap:6px}.cmp .k{grid-area:1/1}.cmp .bar{grid-area:2/1/3/-1;margin-inline:0}}
+@media (max-width:759px){.cmp .row{grid-template-columns:minmax(0,1fr) 4.5em 3.75em 6.5em 9.3em;row-gap:6px}.cmp .k{grid-area:1/1}.cmp .bar{grid-area:2/1/3/-1;margin-inline:0}}
 @media (max-width:519px){.cmp{gap:13px}.cmp .ph{grid-template-columns:auto minmax(0,1fr);margin-bottom:1px}.cmp .ph i{display:none}.cmp .ph .rp{justify-self:start}.cmp .ph .pz{justify-self:end}
-  .cmp .row{grid-template-columns:minmax(0,1fr) 3.8em 3.75em 6.2em 3.7em;font-size:var(--text-2)}.cmp .x{display:none}}
-@media (max-width:359px){.cmp .ph{font-size:.625rem;letter-spacing:.02em}.cmp .row{grid-template-columns:minmax(0,1fr) 3.7em 3.7em 5.6em 3.7em;column-gap:.4em}}
+  .cmp .row{grid-template-columns:minmax(0,1fr) 4.5em 3.75em 6.2em 3.7em;font-size:var(--text-2)}.cmp .x{display:none}}
+@media (max-width:359px){.cmp .ph{font-size:.625rem;letter-spacing:.02em}.cmp .row{grid-template-columns:minmax(0,1fr) 4.4em 3.7em 5.6em 3.7em;column-gap:.4em}}
 
 /* ---------- ticker ----------
    A repository is named one way wherever the page names one (design 20): the GitHub mark in green, the owner, a slash,
@@ -692,6 +692,10 @@ button{font:inherit;color:inherit}
 .lane.o .rbar i{background:linear-gradient(90deg,var(--mute) 63.51%,var(--ink-2) 0)}   /* past the tick: what the original cost more */
 .lane.n .rbar i{background:var(--green-f)}
 .rbar u{position:absolute;left:63.51%;top:-4px;bottom:-4px;width:2px;margin-left:-1px;border-radius:1px;background:var(--green-f)}
+.race-sum{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px clamp(18px,2.6vw,30px);padding:clamp(14px,1.8vw,19px) clamp(18px,2.6vw,30px);border-top:1px solid var(--line)}
+.race-sum ul{display:flex;gap:clamp(20px,3.4vw,44px)}
+.race-sum li{display:flex;align-items:baseline;gap:10px;white-space:nowrap}
+.race-sum b{font-family:var(--mono);font-weight:var(--w-medium);font-size:var(--text-3);letter-spacing:var(--tracking-small);color:var(--green);font-variant-numeric:tabular-nums}
 @media (max-width:759px){
   .race>header{grid-template-columns:minmax(0,1fr) auto}
   .race-key{grid-area:2/1/3/-1}
@@ -699,6 +703,7 @@ button{font:inherit;color:inherit}
 @media (max-width:519px){
   .race{border-radius:18px}
   .race>header,.lane-top,.lane .meter{padding-inline:12px}
+  .race-sum{padding-inline:12px} .race-sum ul{flex:1;justify-content:space-between;gap:10px} .race-sum li{flex-direction:column;gap:3px}
   .race>header{padding-block:14px;column-gap:10px}
   .race h3{font-size:var(--text-7)}
   .race-key{gap:4px 10px;font-size:var(--text-1);letter-spacing:0} .race-key span{gap:5px} .race-key i{width:14px}
@@ -864,24 +869,24 @@ button{font:inherit;color:inherit}
   <div class="ticker" aria-label="Results on eight libraries">
     <div class="run">
       <ul>
-        <li><a href="https://github.com/jab/bidict" target="_blank" rel="noopener" title="jab/bidict on GitHub"><svg aria-hidden="true"><use href="#gh"/></svg><span class="o">jab</span><span class="s">/</span><b>bidict</b></a><em>−58.72%</em> tokens, 58/58 checks</li>
-        <li><a href="https://github.com/pallets/click" target="_blank" rel="noopener" title="pallets/click on GitHub"><svg aria-hidden="true"><use href="#gh"/></svg><span class="o">pallets</span><span class="s">/</span><b>click</b></a><em>−42.90%</em> tokens, 136/136 checks</li>
-        <li><a href="https://github.com/more-itertools/more-itertools" target="_blank" rel="noopener" title="more-itertools/more-itertools on GitHub"><svg aria-hidden="true"><use href="#gh"/></svg><span class="o">more-itertools</span><span class="s">/</span><b>more-itertools</b></a><em>−62.27%</em> tokens, 10/10 checks</li>
-        <li><a href="https://github.com/pypa/packaging" target="_blank" rel="noopener" title="pypa/packaging on GitHub"><svg aria-hidden="true"><use href="#gh"/></svg><span class="o">pypa</span><span class="s">/</span><b>packaging</b></a><em>−41.00%</em> tokens, 137/137 checks</li>
-        <li><a href="https://github.com/theskumar/python-dotenv" target="_blank" rel="noopener" title="theskumar/python-dotenv on GitHub"><svg aria-hidden="true"><use href="#gh"/></svg><span class="o">theskumar</span><span class="s">/</span><b>python-dotenv</b></a><em>−48.79%</em> tokens, 15/15 checks</li>
-        <li><a href="https://github.com/psf/requests" target="_blank" rel="noopener" title="psf/requests on GitHub"><svg aria-hidden="true"><use href="#gh"/></svg><span class="o">psf</span><span class="s">/</span><b>requests</b></a><em>−50.49%</em> tokens, 91/91 checks</li>
-        <li><a href="https://github.com/hukkin/tomli" target="_blank" rel="noopener" title="hukkin/tomli on GitHub"><svg aria-hidden="true"><use href="#gh"/></svg><span class="o">hukkin</span><span class="s">/</span><b>tomli</b></a><em>−46.55%</em> tokens, 18/18 checks</li>
-        <li><a href="https://github.com/tqdm/tqdm" target="_blank" rel="noopener" title="tqdm/tqdm on GitHub"><svg aria-hidden="true"><use href="#gh"/></svg><span class="o">tqdm</span><span class="s">/</span><b>tqdm</b></a><em>−44.80%</em> tokens, 84/84 checks</li>
+        <li><a href="https://github.com/jab/bidict" target="_blank" rel="noopener" title="jab/bidict on GitHub"><svg aria-hidden="true"><use href="#gh"/></svg><span class="o">jab</span><span class="s">/</span><b>bidict</b></a><em>−51.7%</em> tokens, 53/53 checks</li>
+        <li><a href="https://github.com/pallets/click" target="_blank" rel="noopener" title="pallets/click on GitHub"><svg aria-hidden="true"><use href="#gh"/></svg><span class="o">pallets</span><span class="s">/</span><b>click</b></a><em>−39.1%</em> tokens, 102/102 checks</li>
+        <li><a href="https://github.com/more-itertools/more-itertools" target="_blank" rel="noopener" title="more-itertools/more-itertools on GitHub"><svg aria-hidden="true"><use href="#gh"/></svg><span class="o">more-itertools</span><span class="s">/</span><b>more-itertools</b></a><em>−59.2%</em> tokens, 10/10 checks</li>
+        <li><a href="https://github.com/pypa/packaging" target="_blank" rel="noopener" title="pypa/packaging on GitHub"><svg aria-hidden="true"><use href="#gh"/></svg><span class="o">pypa</span><span class="s">/</span><b>packaging</b></a><em>−47.5%</em> tokens, 123/123 checks</li>
+        <li><a href="https://github.com/theskumar/python-dotenv" target="_blank" rel="noopener" title="theskumar/python-dotenv on GitHub"><svg aria-hidden="true"><use href="#gh"/></svg><span class="o">theskumar</span><span class="s">/</span><b>python-dotenv</b></a><em>−48.2%</em> tokens, 10/10 checks</li>
+        <li><a href="https://github.com/psf/requests" target="_blank" rel="noopener" title="psf/requests on GitHub"><svg aria-hidden="true"><use href="#gh"/></svg><span class="o">psf</span><span class="s">/</span><b>requests</b></a><em>−40.1%</em> tokens, 101/101 checks</li>
+        <li><a href="https://github.com/hukkin/tomli" target="_blank" rel="noopener" title="hukkin/tomli on GitHub"><svg aria-hidden="true"><use href="#gh"/></svg><span class="o">hukkin</span><span class="s">/</span><b>tomli</b></a><em>−46.7%</em> tokens, 17/17 checks</li>
+        <li><a href="https://github.com/tqdm/tqdm" target="_blank" rel="noopener" title="tqdm/tqdm on GitHub"><svg aria-hidden="true"><use href="#gh"/></svg><span class="o">tqdm</span><span class="s">/</span><b>tqdm</b></a><em>−39.5%</em> tokens, 77/77 checks</li>
       </ul>
       <ul class="dup" aria-hidden="true">
-        <li><a href="https://github.com/jab/bidict" target="_blank" rel="noopener" tabindex="-1" title="jab/bidict on GitHub"><svg aria-hidden="true"><use href="#gh"/></svg><span class="o">jab</span><span class="s">/</span><b>bidict</b></a><em>−58.72%</em> tokens, 58/58 checks</li>
-        <li><a href="https://github.com/pallets/click" target="_blank" rel="noopener" tabindex="-1" title="pallets/click on GitHub"><svg aria-hidden="true"><use href="#gh"/></svg><span class="o">pallets</span><span class="s">/</span><b>click</b></a><em>−42.90%</em> tokens, 136/136 checks</li>
-        <li><a href="https://github.com/more-itertools/more-itertools" target="_blank" rel="noopener" tabindex="-1" title="more-itertools/more-itertools on GitHub"><svg aria-hidden="true"><use href="#gh"/></svg><span class="o">more-itertools</span><span class="s">/</span><b>more-itertools</b></a><em>−62.27%</em> tokens, 10/10 checks</li>
-        <li><a href="https://github.com/pypa/packaging" target="_blank" rel="noopener" tabindex="-1" title="pypa/packaging on GitHub"><svg aria-hidden="true"><use href="#gh"/></svg><span class="o">pypa</span><span class="s">/</span><b>packaging</b></a><em>−41.00%</em> tokens, 137/137 checks</li>
-        <li><a href="https://github.com/theskumar/python-dotenv" target="_blank" rel="noopener" tabindex="-1" title="theskumar/python-dotenv on GitHub"><svg aria-hidden="true"><use href="#gh"/></svg><span class="o">theskumar</span><span class="s">/</span><b>python-dotenv</b></a><em>−48.79%</em> tokens, 15/15 checks</li>
-        <li><a href="https://github.com/psf/requests" target="_blank" rel="noopener" tabindex="-1" title="psf/requests on GitHub"><svg aria-hidden="true"><use href="#gh"/></svg><span class="o">psf</span><span class="s">/</span><b>requests</b></a><em>−50.49%</em> tokens, 91/91 checks</li>
-        <li><a href="https://github.com/hukkin/tomli" target="_blank" rel="noopener" tabindex="-1" title="hukkin/tomli on GitHub"><svg aria-hidden="true"><use href="#gh"/></svg><span class="o">hukkin</span><span class="s">/</span><b>tomli</b></a><em>−46.55%</em> tokens, 18/18 checks</li>
-        <li><a href="https://github.com/tqdm/tqdm" target="_blank" rel="noopener" tabindex="-1" title="tqdm/tqdm on GitHub"><svg aria-hidden="true"><use href="#gh"/></svg><span class="o">tqdm</span><span class="s">/</span><b>tqdm</b></a><em>−44.80%</em> tokens, 84/84 checks</li>
+        <li><a href="https://github.com/jab/bidict" target="_blank" rel="noopener" tabindex="-1" title="jab/bidict on GitHub"><svg aria-hidden="true"><use href="#gh"/></svg><span class="o">jab</span><span class="s">/</span><b>bidict</b></a><em>−51.7%</em> tokens, 53/53 checks</li>
+        <li><a href="https://github.com/pallets/click" target="_blank" rel="noopener" tabindex="-1" title="pallets/click on GitHub"><svg aria-hidden="true"><use href="#gh"/></svg><span class="o">pallets</span><span class="s">/</span><b>click</b></a><em>−39.1%</em> tokens, 102/102 checks</li>
+        <li><a href="https://github.com/more-itertools/more-itertools" target="_blank" rel="noopener" tabindex="-1" title="more-itertools/more-itertools on GitHub"><svg aria-hidden="true"><use href="#gh"/></svg><span class="o">more-itertools</span><span class="s">/</span><b>more-itertools</b></a><em>−59.2%</em> tokens, 10/10 checks</li>
+        <li><a href="https://github.com/pypa/packaging" target="_blank" rel="noopener" tabindex="-1" title="pypa/packaging on GitHub"><svg aria-hidden="true"><use href="#gh"/></svg><span class="o">pypa</span><span class="s">/</span><b>packaging</b></a><em>−47.5%</em> tokens, 123/123 checks</li>
+        <li><a href="https://github.com/theskumar/python-dotenv" target="_blank" rel="noopener" tabindex="-1" title="theskumar/python-dotenv on GitHub"><svg aria-hidden="true"><use href="#gh"/></svg><span class="o">theskumar</span><span class="s">/</span><b>python-dotenv</b></a><em>−48.2%</em> tokens, 10/10 checks</li>
+        <li><a href="https://github.com/psf/requests" target="_blank" rel="noopener" tabindex="-1" title="psf/requests on GitHub"><svg aria-hidden="true"><use href="#gh"/></svg><span class="o">psf</span><span class="s">/</span><b>requests</b></a><em>−40.1%</em> tokens, 101/101 checks</li>
+        <li><a href="https://github.com/hukkin/tomli" target="_blank" rel="noopener" tabindex="-1" title="hukkin/tomli on GitHub"><svg aria-hidden="true"><use href="#gh"/></svg><span class="o">hukkin</span><span class="s">/</span><b>tomli</b></a><em>−46.7%</em> tokens, 17/17 checks</li>
+        <li><a href="https://github.com/tqdm/tqdm" target="_blank" rel="noopener" tabindex="-1" title="tqdm/tqdm on GitHub"><svg aria-hidden="true"><use href="#gh"/></svg><span class="o">tqdm</span><span class="s">/</span><b>tqdm</b></a><em>−39.5%</em> tokens, 77/77 checks</li>
       </ul>
     </div>
   </div>
@@ -1008,15 +1013,15 @@ button{font:inherit;color:inherit}
             <p class="std"><span class="m">accepted on</span>Training reaches the original's image quality</p>
           </header>
           <div class="figs">
-            <p class="big"><b class="num">−54.5<small>%</small></b><span class="m">tokens of source code</span></p>
+            <p class="big"><b class="num">−48.5<small>%</small></b><span class="m">tokens of source code</span></p>
             <div class="sz">
-              <div class="o"><span class="k">original</span><span class="track" style="--w:100%"><i></i></span><b>489,609 tokens</b></div>
-              <div class="nano"><span class="k">nano</span><span class="track" style="--w:45.49%"><i></i></span><b>222,703 tokens</b></div>
+              <div class="o"><span class="k">original</span><span class="track" style="--w:100%"><i></i></span><b>100%</b></div>
+              <div class="nano"><span class="k">nano</span><span class="track" style="--w:51.50%"><i></i></span><b>51.5%</b></div>
             </div>
             <ul class="gate">
               <li><span>Rewritten</span><b class="t">14 of 14 capabilities</b></li>
               <li><span>Kept as the original</span><b class="t">none</b></li>
-              <li><span>Behavior check groups pass</span><b>59 / 59</b></li>
+              <li><span>Behavior check groups pass</span><b>28 / 28</b></li>
             </ul>
             <a class="btn gh sm" href="results/nerfstudio/">Full verification<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
           </div>
@@ -1051,14 +1056,14 @@ button{font:inherit;color:inherit}
             <p class="std"><span class="m">accepted on</span>Finds the same objects in the same photograph</p>
           </header>
           <div class="figs">
-            <p class="big"><b class="num">−35.4<small>%</small></b><span class="m">tokens of source code written again</span></p>
+            <p class="big"><b class="num">−36.0<small>%</small></b><span class="m">tokens of source and configuration written again</span></p>
             <div class="sz">
-              <div class="o"><span class="k">original</span><span class="track" style="--w:100%"><i></i></span><b>554,091 tokens</b></div>
-              <div class="nano"><span class="k">nano</span><span class="track" style="--w:64.64%"><i></i></span><b>358,184 tokens</b></div>
+              <div class="o"><span class="k">original</span><span class="track" style="--w:100%"><i></i></span><b>576,472 tokens</b></div>
+              <div class="nano"><span class="k">nano</span><span class="track" style="--w:63.96%"><i></i></span><b>368,720 tokens</b></div>
             </div>
             <ul class="gate">
-              <li><span>Written again</span><b class="t">381 files into 351</b></li>
-              <li><span>Kept as the original</span><b class="t">54 files</b></li>
+              <li><span>Written again</span><b class="t">450 files into 420</b></li>
+              <li><span>Kept as the original</span><b class="t">224 files</b></li>
               <li><span>Capabilities kept</span><b class="t">96 of 96</b></li>
               <li><span>Behavior checks pass</span><b>222 / 222</b></li>
             </ul>
@@ -1096,10 +1101,10 @@ button{font:inherit;color:inherit}
             <p class="std"><span class="m">accepted on</span>Generates the same text from the same prompt</p>
           </header>
           <div class="figs">
-            <p class="big"><b class="num">−28.7<small>%</small></b><span class="m">tokens of the library's own source</span></p>
+            <p class="big"><b class="num">−68.2<small>%</small></b><span class="m">tokens of source code in the repository</span></p>
             <div class="sz">
-              <div class="o"><span class="k">original</span><span class="track" style="--w:100%"><i></i></span><b>648,656 tokens</b></div>
-              <div class="nano"><span class="k">nano</span><span class="track" style="--w:71.30%"><i></i></span><b>462,473 tokens</b></div>
+              <div class="o"><span class="k">original</span><span class="track" style="--w:100%"><i></i></span><b>12,258,527 tokens</b></div>
+              <div class="nano"><span class="k">nano</span><span class="track" style="--w:31.82%"><i></i></span><b>3,900,349 tokens</b></div>
             </div>
             <ul class="gate">
               <li><span>Written again</span><b class="t">64 files into 63</b></li>
@@ -1208,15 +1213,15 @@ button{font:inherit;color:inherit}
             <p class="std"><span class="m">accepted on</span>React's own tests and React's own build</p>
           </header>
           <div class="figs">
-            <p class="big"><b class="num">−27.9<small>%</small></b><span class="m">tokens of source code in the react package</span></p>
+            <p class="big"><b class="num">−68.5<small>%</small></b><span class="m">tokens of source code in the repository</span></p>
             <div class="sz">
-              <div class="o"><span class="k">original</span><span class="track" style="--w:100%"><i></i></span><b>34,246 tokens</b></div>
-              <div class="nano"><span class="k">nano</span><span class="track" style="--w:72.14%"><i></i></span><b>24,706 tokens</b></div>
+              <div class="o"><span class="k">original</span><span class="track" style="--w:100%"><i></i></span><b>100%</b></div>
+              <div class="nano"><span class="k">nano</span><span class="track" style="--w:31.50%"><i></i></span><b>31.5%</b></div>
             </div>
             <ul class="gate">
               <li><span>Rewritten</span><b class="t">the react package, 52 files</b></li>
               <li><span>Kept as the original</span><b class="t">what it runs on, 945 files</b></li>
-              <li><span>Behavior check groups pass</span><b>47 / 47</b></li>
+              <li><span>Behavior check groups pass</span><b>52 / 52</b></li>
             </ul>
             <a class="btn gh sm" href="results/react/">Full verification<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
           </div>
@@ -1334,15 +1339,15 @@ button{font:inherit;color:inherit}
             <p class="std"><span class="m">accepted on</span>Quantizes to the same model, and runs it as fast</p>
           </header>
           <div class="figs">
-            <p class="big"><b class="num">−48.8<small>%</small></b><span class="m">tokens of the code open to rewriting</span></p>
+            <p class="big"><b class="num">−50.1<small>%</small></b><span class="m">tokens of the code open to rewriting</span></p>
             <div class="sz">
-              <div class="o"><span class="k">original</span><span class="track" style="--w:100%"><i></i></span><b>136,902 tokens</b></div>
-              <div class="nano"><span class="k">nano</span><span class="track" style="--w:51.15%"><i></i></span><b>70,032 tokens</b></div>
+              <div class="o"><span class="k">original</span><span class="track" style="--w:100%"><i></i></span><b>100%</b></div>
+              <div class="nano"><span class="k">nano</span><span class="track" style="--w:49.90%"><i></i></span><b>49.9%</b></div>
             </div>
             <ul class="gate">
               <li><span>Rewritten</span><b class="t">8 of 9 capabilities</b></li>
               <li><span>Kept as the original</span><b class="t">the CUDA extension</b></li>
-              <li><span>Behavior check groups pass</span><b>30 / 30</b></li>
+              <li><span>Behavior check groups pass</span><b>35 / 35</b></li>
             </ul>
             <a class="btn gh sm" href="results/llm-awq/">Full verification<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
           </div>
@@ -1376,15 +1381,15 @@ button{font:inherit;color:inherit}
             <p class="std"><span class="m">accepted on</span>Serves the full model on 12 GPUs, no slower than the original</p>
           </header>
           <div class="figs">
-            <p class="big"><b class="num">−48.1<small>%</small></b><span class="m">tokens of the code open to rewriting</span></p>
+            <p class="big"><b class="num">−19.8<small>%</small></b><span class="m">tokens of the code open to rewriting</span></p>
             <div class="sz">
-              <div class="o"><span class="k">original</span><span class="track" style="--w:100%"><i></i></span><b>327,320 tokens</b></div>
-              <div class="nano"><span class="k">nano</span><span class="track" style="--w:51.89%"><i></i></span><b>169,852 tokens</b></div>
+              <div class="o"><span class="k">original</span><span class="track" style="--w:100%"><i></i></span><b>100%</b></div>
+              <div class="nano"><span class="k">nano</span><span class="track" style="--w:80.20%"><i></i></span><b>80.2%</b></div>
             </div>
             <ul class="gate">
               <li><span>Rewritten</span><b class="t">18 of 25 capabilities</b></li>
               <li><span>Kept as the original</span><b class="t">7 capabilities, 128 files</b></li>
-              <li><span>Behavior check groups pass <small>(original: 56)</small></span><b>58 / 59</b></li>
+              <li><span>Behavior check groups pass <small>(3 more fail on both)</small></span><b>47 / 47</b></li>
             </ul>
             <a class="btn gh sm" href="results/deepinfer/">Full verification<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
           </div>
@@ -1410,10 +1415,10 @@ button{font:inherit;color:inherit}
             <p class="std"><span class="m">accepted on</span>Compresses the same input to the same bytes</p>
           </header>
           <div class="figs">
-            <p class="big"><b class="num">−45.4<small>%</small></b><span class="m">tokens of source code in the block compressor</span></p>
+            <p class="big"><b class="num">−57.6<small>%</small></b><span class="m">tokens of source code in the repository</span></p>
             <div class="sz">
-              <div class="o"><span class="k">original</span><span class="track" style="--w:100%"><i></i></span><b>44,287 tokens</b></div>
-              <div class="nano"><span class="k">nano</span><span class="track" style="--w:54.56%"><i></i></span><b>24,165 tokens</b></div>
+              <div class="o"><span class="k">original</span><span class="track" style="--w:100%"><i></i></span><b>100%</b></div>
+              <div class="nano"><span class="k">nano</span><span class="track" style="--w:42.40%"><i></i></span><b>42.4%</b></div>
             </div>
             <ul class="gate">
               <li><span>Written again</span><b class="t">2 files</b></li>
@@ -1421,7 +1426,7 @@ button{font:inherit;color:inherit}
               <li><span>Left out of this edition</span><b class="t">11 files</b></li>
               <li><span>Tests the run designed</span><b class="t">3 files</b></li>
               <li><span>Written in</span><b class="t">C</b></li>
-              <li><span>Behavior checks pass</span><b>7 / 7</b></li>
+              <li><span>Behavior checks pass</span><b>31 / 31</b></li>
             </ul>
             <a class="btn gh sm" href="results/lz4/">Full verification<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
           </div>
@@ -1462,16 +1467,16 @@ button{font:inherit;color:inherit}
             <p class="std"><span class="m">accepted on</span>Returns the same UUIDs and the same errors</p>
           </header>
           <div class="figs">
-            <p class="big"><b class="num">−60.5<small>%</small></b><span class="m">tokens of source code</span></p>
+            <p class="big"><b class="num">−62.0<small>%</small></b><span class="m">tokens of source code</span></p>
             <div class="sz">
-              <div class="o"><span class="k">original</span><span class="track" style="--w:100%"><i></i></span><b>11,600 tokens</b></div>
-              <div class="nano"><span class="k">nano</span><span class="track" style="--w:39.47%"><i></i></span><b>4,578 tokens</b></div>
+              <div class="o"><span class="k">original</span><span class="track" style="--w:100%"><i></i></span><b>100%</b></div>
+              <div class="nano"><span class="k">nano</span><span class="track" style="--w:38.00%"><i></i></span><b>38.0%</b></div>
             </div>
             <ul class="gate">
               <li><span>Written again</span><b class="t">16 files into 4</b></li>
               <li><span>Tests the run designed</span><b class="t">36 files</b></li>
               <li><span>Written in</span><b class="t">Go</b></li>
-              <li><span>Behavior checks pass</span><b>44 / 44</b></li>
+              <li><span>Behavior checks pass</span><b>53 / 53</b></li>
             </ul>
             <a class="btn gh sm" href="results/uuid/">Full verification<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
           </div>
@@ -1518,17 +1523,17 @@ button{font:inherit;color:inherit}
             <p class="std"><span class="m">accepted on</span>Parses the same bytes into the same parts</p>
           </header>
           <div class="figs">
-            <p class="big"><b class="num">−57.8<small>%</small></b><span class="m">tokens of source code in the parser</span></p>
+            <p class="big"><b class="num">−58.6<small>%</small></b><span class="m">tokens of source code in the parser</span></p>
             <div class="sz">
-              <div class="o"><span class="k">original</span><span class="track" style="--w:100%"><i></i></span><b>18,004 tokens</b></div>
-              <div class="nano"><span class="k">nano</span><span class="track" style="--w:42.24%"><i></i></span><b>7,604 tokens</b></div>
+              <div class="o"><span class="k">original</span><span class="track" style="--w:100%"><i></i></span><b>100%</b></div>
+              <div class="nano"><span class="k">nano</span><span class="track" style="--w:41.40%"><i></i></span><b>41.4%</b></div>
             </div>
             <ul class="gate">
               <li><span>Written again</span><b class="t">8 files into 4</b></li>
               <li><span>Kept as the original</span><b class="t">1 file</b></li>
               <li><span>Tests the run designed</span><b class="t">21 files</b></li>
               <li><span>Written in</span><b class="t">Rust</b></li>
-              <li><span>Behavior checks pass</span><b>21 / 21</b></li>
+              <li><span>Behavior checks pass</span><b>22 / 22</b></li>
             </ul>
             <a class="btn gh sm" href="results/httparse/">Full verification<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
           </div>
@@ -1588,15 +1593,15 @@ button{font:inherit;color:inherit}
             <p class="std"><span class="m">accepted on</span>Reads the same format and architecture from an executable</p>
           </header>
           <div class="figs">
-            <p class="big"><b class="num">−53.9<small>%</small></b><span class="m">tokens of source code in the header reader</span></p>
+            <p class="big"><b class="num">−96.9<small>%</small></b><span class="m">tokens of source code in the repository</span></p>
             <div class="sz">
-              <div class="o"><span class="k">original</span><span class="track" style="--w:100%"><i></i></span><b>58,438 tokens</b></div>
-              <div class="nano"><span class="k">nano</span><span class="track" style="--w:46.11%"><i></i></span><b>26,944 tokens</b></div>
+              <div class="o"><span class="k">original</span><span class="track" style="--w:100%"><i></i></span><b>100%</b></div>
+              <div class="nano"><span class="k">nano</span><span class="track" style="--w:3.10%"><i></i></span><b>3.1%</b></div>
             </div>
             <ul class="gate">
               <li><span>Rewritten</span><b class="t">the header reader, 31 files</b></li>
               <li><span>Kept as the original</span><b class="t">what it leans on, 112 files</b></li>
-              <li><span>Behavior check groups pass</span><b>5 / 5</b></li>
+              <li><span>Behavior check groups pass</span><b>8 / 8</b></li>
             </ul>
             <a class="btn gh sm" href="results/rea/">Full verification<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
           </div>
@@ -1679,10 +1684,10 @@ button{font:inherit;color:inherit}
             <p class="std"><span class="m">accepted on</span>Draws the same IDs from the same random bytes</p>
           </header>
           <div class="figs">
-            <p class="big"><b class="num">−60.2<small>%</small></b><span class="m">tokens of source code in the generators</span></p>
+            <p class="big"><b class="num">−62.4<small>%</small></b><span class="m">tokens of source code in the repository</span></p>
             <div class="sz">
-              <div class="o"><span class="k">original</span><span class="track" style="--w:100%"><i></i></span><b>3,298 tokens</b></div>
-              <div class="nano"><span class="k">nano</span><span class="track" style="--w:39.75%"><i></i></span><b>1,311 tokens</b></div>
+              <div class="o"><span class="k">original</span><span class="track" style="--w:100%"><i></i></span><b>100%</b></div>
+              <div class="nano"><span class="k">nano</span><span class="track" style="--w:37.60%"><i></i></span><b>37.6%</b></div>
             </div>
             <ul class="gate">
               <li><span>Written again</span><b class="t">4 files into 5</b></li>
@@ -1690,7 +1695,7 @@ button{font:inherit;color:inherit}
               <li><span>Left out of this edition</span><b class="t">2 files</b></li>
               <li><span>Tests the run designed</span><b class="t">3 files</b></li>
               <li><span>Written in</span><b class="t">JavaScript</b></li>
-              <li><span>Behavior checks pass</span><b>4 / 4</b></li>
+              <li><span>Behavior checks pass</span><b>6 / 6</b></li>
             </ul>
             <a class="btn gh sm" href="results/nanoid/">Full verification<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
           </div>
@@ -1739,15 +1744,15 @@ button{font:inherit;color:inherit}
             <p class="std"><span class="m">accepted on</span>Serializes to the same JSON and reads it back</p>
           </header>
           <div class="figs">
-            <p class="big"><b class="num">−32.5<small>%</small></b><span class="m">tokens of source code</span></p>
+            <p class="big"><b class="num">−31.4<small>%</small></b><span class="m">tokens of source code</span></p>
             <div class="sz">
-              <div class="o"><span class="k">original</span><span class="track" style="--w:100%"><i></i></span><b>11,547 tokens</b></div>
-              <div class="nano"><span class="k">nano</span><span class="track" style="--w:67.51%"><i></i></span><b>7,795 tokens</b></div>
+              <div class="o"><span class="k">original</span><span class="track" style="--w:100%"><i></i></span><b>100%</b></div>
+              <div class="nano"><span class="k">nano</span><span class="track" style="--w:68.60%"><i></i></span><b>68.6%</b></div>
             </div>
             <ul class="gate">
               <li><span>Written again</span><b class="t">13 files into 9</b></li>
               <li><span>Written in</span><b class="t">TypeScript</b></li>
-              <li><span>Behavior checks pass</span><b>9 / 9</b></li>
+              <li><span>Behavior checks pass</span><b>10 / 10</b></li>
             </ul>
             <a class="btn gh sm" href="results/superjson/">Full verification<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
           </div>
@@ -1800,17 +1805,17 @@ button{font:inherit;color:inherit}
             <p class="std"><span class="m">accepted on</span>Returns the same results from the same calls</p>
           </header>
           <div class="figs">
-            <p class="big"><b class="num">−44.5<small>%</small></b><span class="m">tokens of source code in the modules kept</span></p>
+            <p class="big"><b class="num">−39.9<small>%</small></b><span class="m">tokens of source code in the repository</span></p>
             <div class="sz">
-              <div class="o"><span class="k">original</span><span class="track" style="--w:100%"><i></i></span><b>6,565 tokens</b></div>
-              <div class="nano"><span class="k">nano</span><span class="track" style="--w:55.51%"><i></i></span><b>3,644 tokens</b></div>
+              <div class="o"><span class="k">original</span><span class="track" style="--w:100%"><i></i></span><b>100%</b></div>
+              <div class="nano"><span class="k">nano</span><span class="track" style="--w:60.10%"><i></i></span><b>60.1%</b></div>
             </div>
             <ul class="gate">
               <li><span>Written again</span><b class="t">9 files</b></li>
               <li><span>Left out of this edition</span><b class="t">6 files</b></li>
               <li><span>Tests the run designed</span><b class="t">2 files</b></li>
               <li><span>Written in</span><b class="t">TypeScript</b></li>
-              <li><span>Behavior checks pass</span><b>9 / 9</b></li>
+              <li><span>Behavior checks pass</span><b>18 / 18</b></li>
             </ul>
             <a class="btn gh sm" href="results/antfu-utils/">Full verification<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
           </div>
@@ -1946,6 +1951,14 @@ button{font:inherit;color:inherit}
           <div class="cv" role="img" aria-label="The agent's understanding trajectory through the nano code: four files, straight to matcher.py, on 282,700 tokens, 36.5% fewer."><canvas data-r="cv-n"></canvas></div>
           <div class="meter" aria-hidden="true"><p><b data-r="n-n">282,700</b><span class="m">agent tokens</span><em>−36.5%</em></p><span class="rbar"><i data-r="bar-n" style="--w:63.51%"></i></span></div>
         </div>
+        <footer class="race-sum">
+          <p class="m">Agent tokens on detectron2, nano against the original</p>
+          <ul>
+            <li><span class="m">understand</span><b>−36.5%</b></li>
+            <li><span class="m">modify</span><b>−24.2%</b></li>
+            <li><span class="m">execute</span><b>−35.1%</b></li>
+          </ul>
+        </footer>
       </div>
     </div>
   </section>

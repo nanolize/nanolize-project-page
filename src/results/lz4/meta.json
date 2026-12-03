@@ -1,6 +1,6 @@
 {
   "title": "lz4, nanolized · nanolize",
-  "description": "nanolize rewrote the block compressor of lz4 (C) with 45.4% fewer source tokens. The nano code passes 7 of 7 frozen behavior checks and answers the same inputs the same way.",
+  "description": "nanolize rewrote the block compressor of lz4 (C): 57.6% fewer source tokens in the repository. The nano code passes 31 of 31 frozen behavior checks and answers the same inputs the same way.",
   "theme": "#050607",
   "nav": [
     [

@@ -1,6 +1,6 @@
 {
   "title": "superjson, nanolized · nanolize",
-  "description": "nanolize rewrote the library of superjson (TypeScript) with 32.5% fewer source tokens. The nano code passes 9 of 9 frozen behavior checks and answers the same inputs the same way.",
+  "description": "nanolize rewrote the library of superjson (TypeScript) with 31.4% fewer source tokens. The nano code passes 10 of 10 frozen behavior checks and answers the same inputs the same way.",
   "theme": "#050607",
   "nav": [
     [

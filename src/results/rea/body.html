@@ -2,22 +2,22 @@
     <div class="wrap">
       <p class="chip"><i></i><a href="../../#repos">Demos</a><span>/</span>rea</p>
       <h1 class="h2 grad">A rewritten header reader reads executables the same.</h1>
-      <p class="sub">rea is a reverse-engineering toolkit of a million lines. Asked for its core only, <i class="nz">nanolize</i> kept one capability: reading from the first bytes of an executable what format it is and which machine it is for. It rewrote that capability with 53.9% fewer tokens and left the rest out. The nano code passes all 5 frozen check groups. Handed 26 released executables that no test uses, it answers each one as the original does.</p>
+      <p class="sub">rea is a reverse-engineering toolkit of a million lines. Asked for its core only, <i class="nz">nanolize</i> kept one capability: reading from the first bytes of an executable what format it is and which machine it is for. It rewrote that capability and left the rest out: the repository's source has 96.9% fewer tokens. The nano code passes all 8 frozen check groups. Handed 26 released executables that no test uses, it answers each one as the original does.</p>
       <article class="case" data-reveal>
         <header>
           <div><h3>rea</h3><span class="m">Reverse-engineering toolkit, one CLI and MCP server</span></div>
           <p class="std"><span class="m">accepted on</span>Reads the same format and architecture from an executable</p>
         </header>
         <div class="figs">
-          <p class="big"><b class="num">−53.9<small>%</small></b><span class="m">tokens of source code in the header reader</span></p>
+          <p class="big"><b class="num">−96.9<small>%</small></b><span class="m">tokens of source code in the repository</span></p>
           <div class="sz">
-            <div class="o"><span class="k">original</span><span class="track" style="--w:100%"><i></i></span><b>58,438 tokens</b></div>
-            <div class="nano"><span class="k">nano</span><span class="track" style="--w:46.11%"><i></i></span><b>26,944 tokens</b></div>
+            <div class="o"><span class="k">original</span><span class="track" style="--w:100%"><i></i></span><b>100%</b></div>
+            <div class="nano"><span class="k">nano</span><span class="track" style="--w:3.10%"><i></i></span><b>3.1%</b></div>
           </div>
           <ul class="gate">
             <li><span>Rewritten</span><b class="t">the header reader, 31 files</b></li>
             <li><span>Kept as the original</span><b class="t">what it leans on, 112 files</b></li>
-            <li><span>Behavior check groups pass</span><b>5 / 5</b></li>
+            <li><span>Behavior check groups pass</span><b>8 / 8</b></li>
           </ul>
         </div>
         <div class="rule"></div>
@@ -49,6 +49,7 @@
           </ul>
         </div>
       </article>
+      <p class="after asof">The size and the checks above are the technical report's. Everything else on this page was measured on a nano code of rea with 53.9% fewer tokens in the header reader, which passes 5 check groups.</p>
     </div>
   </section>
 

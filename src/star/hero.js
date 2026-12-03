@@ -63,7 +63,7 @@
      passage of one of its own files (CODES; the row of the file is marked in the tree); its name stands at
      the root and in the readout, the other hubs carry the names of
      its own packages, modules, functions and classes, the readout counts its own checks, and the share of the
-     760 stars that stays is its real ratio (Detectron2: 36,458 of 76,888 lines, 360 stars; a library: the
+     760 stars that stays is its real ratio (Detectron2: 368,720 of 576,472 tokens, 486 stars; a library: the
      share of its tokens that is left). The graph itself is illustrative. The nanolized side at the end is the
      delivered repository's own tree and code for detectron2 and tqdm, and an illustration for the other seven
      (CODES: real).
@@ -101,20 +101,20 @@
        hubs: the 12 names of the other hubs, every one real: the repository's packages and modules or, where
        it has fewer than 12 worth naming, public functions and classes found in its source (tomli's public
        names are three, so six more are classes and functions of its parser). unit, from, to, checks: its
-       numbers, only those the page states elsewhere. Detectron2 in lines: 76,888 to 36,458, 382 checks. The
-       eight in tokens, the original at 100 and what the table says is left after the rewrite (bidict, -58.72%
-       there, is 41.28 here), with the behavior checks of the table; there are no line counts for them. keep:
-       the stars that stay, 760 x to / from: 287 (more-itertools) to 448 (packaging). */
+       numbers, those of the technical report's Table 1. Detectron2 in tokens as the run counted them (abs: its
+       two figures are counts): 576,472 to 368,720, 222 checks. The eight in tokens, the original at 100 and
+       what the table says is left after the rewrite (bidict, -51.7% there, is 48.3 here), with the behavior
+       checks of the table. keep: the stars that stay, 760 x to / from: 310 (more-itertools) to 486 (Detectron2). */
     const REPOS = [
-      { name: 'detectron2', unit: 'lines', from: 76888, to: 36458, checks: 382, hubs: ['modeling', 'data', 'engine', 'evaluation', 'structures', 'layers', 'config', 'checkpoint', 'solver', 'export', 'utils', 'model_zoo'] },
-      { name: 'bidict', unit: 'tokens', from: 100, to: 41.28, checks: 58, hubs: ['_base', '_bidict', '_frozen', '_orderedbase', '_orderedbidict', '_dup', '_exc', '_iter', '_abc', 'OnDup', 'inverted', 'MutableBidict'] },
-      { name: 'click', unit: 'tokens', from: 100, to: 57.10, checks: 136, hubs: ['core', 'decorators', 'types', 'parser', 'termui', 'utils', 'formatting', 'exceptions', 'globals', 'testing', '_compat', '_textwrap'] },
-      { name: 'more-itertools', unit: 'tokens', from: 100, to: 37.73, checks: 10, hubs: ['more', 'recipes', 'chunked', 'windowed', 'peekable', 'bucket', 'seekable', 'spy', 'flatten', 'grouper', 'partition', 'take'] },
-      { name: 'packaging', unit: 'tokens', from: 100, to: 59.00, checks: 137, hubs: ['version', 'specifiers', 'markers', 'requirements', 'tags', 'utils', 'metadata', 'licenses', 'pylock', 'direct_url', '_parser', '_tokenizer'] },
-      { name: 'python-dotenv', unit: 'tokens', from: 100, to: 51.21, checks: 15, hubs: ['main', 'parser', 'cli', 'variables', 'ipython', 'version', 'load_dotenv', 'dotenv_values', 'find_dotenv', 'set_key', 'get_key', 'unset_key'] },
-      { name: 'requests', unit: 'tokens', from: 100, to: 49.51, checks: 91, hubs: ['sessions', 'models', 'adapters', 'api', 'auth', 'cookies', 'exceptions', 'hooks', 'structures', 'utils', 'status_codes', 'compat'] },
-      { name: 'tomli', unit: 'tokens', from: 100, to: 53.45, checks: 18, hubs: ['_parser', '_re', '_types', 'loads', 'load', 'TOMLDecodeError', 'parse_value', 'parse_array', 'parse_key', 'NestedDict', 'Flags', 'Output'] },
-      { name: 'tqdm', unit: 'tokens', from: 100, to: 55.20, checks: 84, hubs: ['std', 'utils', 'cli', 'notebook', 'asyncio', 'auto', 'contrib', 'gui', 'rich', 'keras', 'dask', 'tk'] }];
+      { name: 'detectron2', unit: 'tokens', abs: true, from: 576472, to: 368720, checks: 222, hubs: ['modeling', 'data', 'engine', 'evaluation', 'structures', 'layers', 'config', 'checkpoint', 'solver', 'export', 'utils', 'model_zoo'] },
+      { name: 'bidict', unit: 'tokens', from: 100, to: 48.3, checks: 53, hubs: ['_base', '_bidict', '_frozen', '_orderedbase', '_orderedbidict', '_dup', '_exc', '_iter', '_abc', 'OnDup', 'inverted', 'MutableBidict'] },
+      { name: 'click', unit: 'tokens', from: 100, to: 60.9, checks: 102, hubs: ['core', 'decorators', 'types', 'parser', 'termui', 'utils', 'formatting', 'exceptions', 'globals', 'testing', '_compat', '_textwrap'] },
+      { name: 'more-itertools', unit: 'tokens', from: 100, to: 40.8, checks: 10, hubs: ['more', 'recipes', 'chunked', 'windowed', 'peekable', 'bucket', 'seekable', 'spy', 'flatten', 'grouper', 'partition', 'take'] },
+      { name: 'packaging', unit: 'tokens', from: 100, to: 52.5, checks: 123, hubs: ['version', 'specifiers', 'markers', 'requirements', 'tags', 'utils', 'metadata', 'licenses', 'pylock', 'direct_url', '_parser', '_tokenizer'] },
+      { name: 'python-dotenv', unit: 'tokens', from: 100, to: 51.8, checks: 10, hubs: ['main', 'parser', 'cli', 'variables', 'ipython', 'version', 'load_dotenv', 'dotenv_values', 'find_dotenv', 'set_key', 'get_key', 'unset_key'] },
+      { name: 'requests', unit: 'tokens', from: 100, to: 59.9, checks: 101, hubs: ['sessions', 'models', 'adapters', 'api', 'auth', 'cookies', 'exceptions', 'hooks', 'structures', 'utils', 'status_codes', 'compat'] },
+      { name: 'tomli', unit: 'tokens', from: 100, to: 53.3, checks: 17, hubs: ['_parser', '_re', '_types', 'loads', 'load', 'TOMLDecodeError', 'parse_value', 'parse_array', 'parse_key', 'NestedDict', 'Flags', 'Output'] },
+      { name: 'tqdm', unit: 'tokens', from: 100, to: 60.5, checks: 77, hubs: ['std', 'utils', 'cli', 'notebook', 'asyncio', 'auto', 'contrib', 'gui', 'rich', 'keras', 'dask', 'tk'] }];
     REPOS.forEach(r => { r.keep = Math.round(N * r.to / r.from); });
     /* THE FILE TREES (design 6). Beside the opening code stands the file structure of the loop's repository, as a
        file explorer shows it with the folders open: its own folder at the top (the repository's name), then
@@ -2302,17 +2302,17 @@ def loads(s: str, /, *, parse_float: ParseFloat = float) -> dict[str, Any]:
     const CUT = [.55, .78], GAP = 2.4, NEAR = .5, SPAN = 1.75, DP = new Float32Array(N), CHN = 512, GEO = new Float32Array(14 * CHN), CHS = new Int16Array(2 * CHN), CZ = new Float32Array(CHN), ORD = new Uint16Array(CHN), SLAB = new Uint16Array(NL + 1), LTN = 2048, LT = new Float32Array(5 * LTN), byZ = (p, q) => CZ[p] - CZ[q]; let NC = 0, NG = 0, OV = ORD.subarray(0, 0);
     const light = (which, x, y, r, al) => { if (NG < LTN && al >= .006) { const q = 5 * NG++; LT[q] = x; LT[q + 1] = y; LT[q + 2] = r; LT[q + 3] = al; LT[q + 4] = which; } };   // which (LS): 0 the body of the checks' light on a spine, 1 where their front stands, 2 the point of a growing line, 3 a star's own light as the checks pass it and in the finish, 4 the band round a spine in the finish
     const hud = { lines: $('#orb-lines'), checks: $('#orb-checks'), phase: $('#orb-phase'), bar: $('#orb-bar'), box: $('#cmp'), repo: $('#orb-repo'), from: $('#orb-from'), frozen: $('#orb-frozen') }; hud.units = [...hud.box.querySelectorAll('.u')];
-    /* the readout's standing words for the scene's repository: its name before the phase, what it was (76,888 lines; a library's original
+    /* the readout's standing words for the scene's repository: its name before the phase, what it was (576,472 tokens; a library's original
        is the whole of its tokens: the full bar says so, and its figure and unit are left empty, the cells stay), the nano row's unit and
        how many checks it has. What is counted while the scene plays is written by draw() */
-    const sign = () => { const ln = REPO.unit === 'lines'; hud.repo.textContent = REPO.name; hud.from.textContent = ln ? fmt(REPO.from) : ''; hud.frozen.textContent = REPO.checks; hud.units.forEach((u, n) => { u.textContent = n || ln ? REPO.unit : ''; }); };
+    const sign = () => { const ln = !!REPO.abs; hud.repo.textContent = REPO.name; hud.from.textContent = ln ? fmt(REPO.from) : ''; hud.frozen.textContent = REPO.checks; hud.units.forEach((u, n) => { u.textContent = n || ln ? REPO.unit : ''; }); };
     /* The phase line's words (design 7): the headline's and the results table's, and each says what the picture shows: the repository as it
        is, its code drawn as a graph (the stars stand for code), the graph being nanolized, the behavior checks running, and delivered.
-       told(): the last, with the loop's result as the results table writes it ("delivered · −44.80% tokens"; Detectron2, which the page
-       counts in lines, "−52.6% lines": 36,458 of 76,888). FADE: the words change through a fade this long each way. NONE: what the nano
+       told(): the last, with the loop's result as the results table writes it ("delivered · −39.5% tokens"; Detectron2 "−36.0% tokens":
+       368,720 of 576,472). FADE: the words change through a fade this long each way. NONE: what the nano
        row shows before its turn. put(), veil(): the readout is written only where it changes */
     const PHASE = ['the original repository', 'the same code, as a graph', 'nanolizing', 'running the behavior checks', 'delivered'], FADE = .13, NONE = '—';
-    const told = () => `${PHASE[4]} · −${REPO.unit === 'lines' ? (100 - 100 * REPO.to / REPO.from).toFixed(1) : (REPO.from - REPO.to).toFixed(2)}% ${REPO.unit}`, put = (el, s) => { if (el._s !== s) el.textContent = el._s = s; }, veil = (el, a) => { if (el._a !== a) el.style.opacity = el._a = a; };
+    const told = () => `${PHASE[4]} · −${(100 - 100 * REPO.to / REPO.from).toFixed(1)}% ${REPO.unit}`, put = (el, s) => { if (el._s !== s) el.textContent = el._s = s; }, veil = (el, a) => { if (el._a !== a) el.style.opacity = el._a = a; };
     let W = 0, H = 0, dpr = 1, HAIR = 1, cx = 0, cy = 0, R = 1, RK = 1, YS = 1, WIDE = false, LONG = 1, UN = 1, RW = 1, F = 1000, FR = 1000, tilt0 = .46, BLUR = 1.3, N0 = .45, NW = .3, DE = 1, room = 400, edge = 600, shown = -1, BARH = 0, spin = .6, yaw = 0, pitch = 0, tyaw = 0, tpitch = 0, clock = 0, sized = false, NS = N;   // BLUR; N0, NW: how close to the eye a star that goes is out of focus, and a line of the tangle fades (layout); DE: the depth over which the subgraph's ink is told (seat)
     let sx0 = 0, sx1 = 0, sy0 = 0, sy1 = 0, fs = 9.5, lh = 12.7, cw = 5.7;       // the stage box, and the code's type
     let faded = -1, px = -999, py = -999, seenAt = -1e9, lens = 0, rx = 0, ry = 0, rt = -1e9, FX = 0, FY = 0, RS = 0;   // the pointer, how awake the sky is to it, and the last click; RS: where the root's name stands, 0 below it
@@ -2986,10 +2986,10 @@ def loads(s: str, /, *, parse_float: ParseFloat = float) -> dict[str, Any]:
          fade (out before the moment, in after it), and across the loop's end the whole readout does: out as the repository goes back to
          THE WALL (from F0 + .05 to F0 + .45, before the wall's lowest row is back beside it; a frozen frame's too), in again as the next scene begins, so that no bar or figure is seen to jump. A function of t like the rest; a frozen scene shows its moment's
          words whole, as it shows the readout's colours at once. */
-      { const w = ease(seg(t, G0, G1)), amt = REPO.to * w, some = amt >= (REPO.unit === 'lines' ? .5 : .005), won = t > C0 + CD - 1e-6, ph = won ? 4 : t >= C0 ? 3 : t >= G0 ? 2 : web > .1 ? 1 : 0, now = some ? ph + 8 : ph;
+      { const w = ease(seg(t, G0, G1)), amt = REPO.to * w, some = amt >= (REPO.abs ? .5 : .05), won = t > C0 + CD - 1e-6, ph = won ? 4 : t >= C0 ? 3 : t >= G0 ? 2 : web > .1 ? 1 : 0, now = some ? ph + 8 : ph;
         if (now !== shown || hud.of !== REPO) { put(hud.phase, ph < 4 ? PHASE[ph] : told()); hud.box.classList.toggle('wait', !some); hud.box.classList.toggle('idle', ph < 3); hud.box.classList.toggle('done', won); shown = now; hud.of = REPO; }
         veil(hud.phase, still ? 1 : clamp01(Math.min(Math.abs(t - G0), Math.abs(t - C0), Math.abs(t - C0 - CD), t < G0 ? Math.abs(web - .1) * 2.2 : 9) / FADE)); veil(hud.box, t >= F0 ? 1 - ease(seg(t, F0 + .05, F0 + .45)) : still ? 1 : clamp01(t / FADE));      // from F0 it goes out as the repository goes back to the wall (THE FOLD), in a frozen frame too
-        put(hud.lines, !some ? NONE : REPO.unit === 'lines' ? fmt(amt) : amt.toFixed(2) + '%'); put(hud.checks, ph < 3 ? NONE : `${won ? REPO.checks : Math.round(REPO.checks * passed(fr) / K)} / ${REPO.checks}`);
+        put(hud.lines, !some ? NONE : REPO.abs ? fmt(amt) : amt.toFixed(1) + '%'); put(hud.checks, ph < 3 ? NONE : `${won ? REPO.checks : Math.round(REPO.checks * passed(fr) / K)} / ${REPO.checks}`);
         const wide = (100 * amt / REPO.from).toFixed(1) + '%'; if (hud.wide !== wide) hud.bar.style.width = hud.wide = wide; }
     };
     /* Which shape. Each loop takes the next one out of a shuffled bag of all the shapes; the bag is shuffled again

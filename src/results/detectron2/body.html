@@ -2,21 +2,21 @@
     <div class="wrap">
       <p class="chip"><i></i><a href="../../#repos">Demos</a><span>/</span>detectron2</p>
       <h1 class="h2 grad">A rewritten detectron2 finds the same objects.</h1>
-      <p class="sub"><i class="nz">nanolize</i> rewrote the Python code of detectron2 with 35.4% fewer tokens and kept every capability. The nano code passes all 222 frozen behavior checks and both performance criteria of the run, and 3 pretrained models return from it exactly what they return from the original.</p>
+      <p class="sub"><i class="nz">nanolize</i> rewrote the Python code of detectron2 with 36.0% fewer tokens and kept every capability. The nano code passes all 222 frozen behavior checks and both performance criteria of the run, and 3 pretrained models return from it exactly what they return from the original.</p>
       <article class="case" data-reveal>
         <header>
           <div><h3>detectron2</h3><span class="m">Object detection and segmentation platform</span></div>
           <p class="std"><span class="m">accepted on</span>Finds the same objects in the same photograph</p>
         </header>
         <div class="figs">
-          <p class="big"><b class="num">−35.4<small>%</small></b><span class="m">tokens of source code written again</span></p>
+          <p class="big"><b class="num">−36.0<small>%</small></b><span class="m">tokens of source and configuration written again</span></p>
           <div class="sz">
-            <div class="o"><span class="k">original</span><span class="track" style="--w:100%"><i></i></span><b>554,091 tokens</b></div>
-            <div class="nano"><span class="k">nano</span><span class="track" style="--w:64.64%"><i></i></span><b>358,184 tokens</b></div>
+            <div class="o"><span class="k">original</span><span class="track" style="--w:100%"><i></i></span><b>576,472 tokens</b></div>
+            <div class="nano"><span class="k">nano</span><span class="track" style="--w:63.96%"><i></i></span><b>368,720 tokens</b></div>
           </div>
           <ul class="gate">
-            <li><span>Written again</span><b class="t">381 files into 351</b></li>
-            <li><span>Kept as the original</span><b class="t">54 files</b></li>
+            <li><span>Written again</span><b class="t">450 files into 420</b></li>
+            <li><span>Kept as the original</span><b class="t">224 files</b></li>
             <li><span>Capabilities kept</span><b class="t">96 of 96</b></li>
             <li><span>Behavior checks pass</span><b>222 / 222</b></li>
           </ul>
@@ -172,22 +172,22 @@
     <div class="wrap">
       <div class="head">
         <h2 class="h2 grad">What was written again.</h2>
-        <p class="lede">The size of the code that was written again, before and after, counted in tokens of source code.</p>
+        <p class="lede">The size of the code that was written again, before and after, counted in tokens of source and configuration.</p>
       </div>
       <div class="scroll">
         <table class="rt">
           <thead><tr><th scope="col">part of the repository</th><th scope="col">files</th><th scope="col">tokens</th><th scope="col">lines</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Written again<span>the Python code of the library, its projects and its tools</span></th><td data-l="files"><span class="v"><b>351</b><i>381</i></span></td><td data-l="tokens"><span class="v"><b>358,184</b><i>554,091</i></span></td><td data-l="lines"><span class="v"><b>39,077</b><i>60,884</i></span></td></tr>
-            <tr><th scope="row">Kept as the original<span>the same bytes in both</span></th><td data-l="files">54</td><td data-l="tokens">242,971</td><td data-l="lines">9,753</td></tr>
+            <tr><th scope="row">Written again<span>the code of the library, its projects, its tools and its scripts</span></th><td data-l="files"><span class="v"><b>420</b><i>450</i></span></td><td data-l="tokens"><span class="v"><b>368,720</b><i>576,472</i></span></td><td data-l="lines"><span class="v"><b>49,875</b><i>71,975</i></span></td></tr>
+            <tr><th scope="row">Kept as the original<span>the same bytes in both</span></th><td data-l="files">224</td><td data-l="tokens">285,191</td><td data-l="lines"></td></tr>
           </tbody>
         </table>
       </div>
-      <p class="after">Source files only, without tests. Where two figures stand in a cell, the nano code's is over the original's.</p>
+      <p class="after">Source and configuration files as the run counts them, without tests. Where two figures stand in a cell, the nano code's is over the original's.</p>
 
       <ul class="kv">
         <li><span class="m">language</span><span>Python, with operators in C++ and CUDA</span></li>
-        <li><span class="m">written again</span><span>554,091 to 358,184 tokens <em>(−35.4%)</em></span></li>
+        <li><span class="m">written again</span><span>576,472 to 368,720 tokens <em>(−36.0%)</em></span></li>
         <li><span class="m">capabilities</span><span>All 96 of the repository are kept; none was dropped</span></li>
         <li><span class="m">frozen first</span><span>222 behavior checks; the nano code passes all</span></li>
         <li><span class="m">performance</span><span>2 of 2 criteria of the run pass, both on loading data</span></li>
@@ -195,7 +195,7 @@
         <li><span class="m">tests the run designed</span><span>180 files, beside the code</span></li>
         <li><span class="m">measured here with</span><span>CPython 3.10.12, torch 2.3.1+cpu, torchvision 0.18.1+cpu, linux/x86_64</span></li>
         <li><span class="m">its own tests, run here</span><span>307 passed, 1 failed, 29 skipped on the original; 303 passed, 1 failed, 29 skipped, 1 file cannot be imported on the nano code</span></li>
-        <li><span class="m">note</span><span>Kept as the original's bytes: the operators in C++ and CUDA, three tables of LVIS categories, and four parts the run could not test where it checked (the Caffe2 exporter, the MMDetection wrapper, one operator of TensorMask and the Lightning training script).</span></li>
+        <li><span class="m">note</span><span>Kept as the original's bytes: 181 configuration files in YAML, the operators in C++ and CUDA, three tables of LVIS categories, and four parts the run could not test where it checked (the Caffe2 exporter, the MMDetection wrapper, one operator of TensorMask and the Lightning training script).</span></li>
         <li><span class="m">note</span><span>The run checked on CPU: tests that need a GPU were not part of its acceptance. It was delivered with one gap: 42 test functions of the original were not verified.</span></li>
         <li><span class="m">note</span><span>One of the repository's test files imports a private helper that the rewritten module no longer has, so its 4 tests cannot run on the nano code. The one test that fails is the same on both.</span></li>
       </ul>

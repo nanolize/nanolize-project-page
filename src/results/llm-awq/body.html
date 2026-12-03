@@ -2,22 +2,22 @@
     <div class="wrap">
       <p class="chip"><i></i><a href="../../#repos">Demos</a><span>/</span>llm-awq</p>
       <h1 class="h2 grad">llm-awq quantizes to the same model.</h1>
-      <p class="sub"><i class="nz">nanolize</i> rewrote the Python of llm-awq with 48.8% fewer tokens and kept its CUDA extension as it is. The nano code passes every frozen check, runs as fast on a GPU, and in 15 runs over six models quantizes to the same weights as the original, bit for bit.</p>
+      <p class="sub"><i class="nz">nanolize</i> rewrote the Python of llm-awq with 50.1% fewer tokens and kept its CUDA extension as it is. The nano code passes every frozen check, runs as fast on a GPU, and in 15 runs over six models quantizes to the same weights as the original, bit for bit.</p>
       <article class="case" data-reveal>
         <header>
           <div><h3>llm-awq</h3><span class="m">4-bit quantization for language models, with TinyChat</span></div>
           <p class="std"><span class="m">accepted on</span>Quantizes to the same model, and runs it as fast</p>
         </header>
         <div class="figs">
-          <p class="big"><b class="num">−48.8<small>%</small></b><span class="m">tokens of the code open to rewriting</span></p>
+          <p class="big"><b class="num">−50.1<small>%</small></b><span class="m">tokens of the code open to rewriting</span></p>
           <div class="sz">
-            <div class="o"><span class="k">original</span><span class="track" style="--w:100%"><i></i></span><b>136,902 tokens</b></div>
-            <div class="nano"><span class="k">nano</span><span class="track" style="--w:51.15%"><i></i></span><b>70,032 tokens</b></div>
+            <div class="o"><span class="k">original</span><span class="track" style="--w:100%"><i></i></span><b>100%</b></div>
+            <div class="nano"><span class="k">nano</span><span class="track" style="--w:49.90%"><i></i></span><b>49.9%</b></div>
           </div>
           <ul class="gate">
             <li><span>Rewritten</span><b class="t">8 of 9 capabilities</b></li>
             <li><span>Kept as the original</span><b class="t">the CUDA extension</b></li>
-            <li><span>Behavior check groups pass</span><b>30 / 30</b></li>
+            <li><span>Behavior check groups pass</span><b>35 / 35</b></li>
           </ul>
         </div>
         <div class="rule"></div>
@@ -44,6 +44,7 @@
           </ul>
         </div>
       </article>
+      <p class="after asof">The size and the checks above are the technical report's. Everything else on this page was measured on a nano code of llm-awq with 48.8% fewer tokens in the code open to rewriting, which passes 30 check groups.</p>
     </div>
   </section>
 
