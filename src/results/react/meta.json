@@ -1,6 +1,6 @@
 {
   "title": "React, nanolized · nanolize",
-  "description": "nanolize rewrote the six packages of React's runtime and kept the server and the other renderers: 68.5% fewer source tokens in the repository. The nano code passes 52 of 52 frozen behavior check groups and builds with React's own build.",
+  "description": "nanolize rewrote the six packages of React's runtime and kept the server and the other renderers: 68.5% fewer source tokens in the repository. The nano code passes 52 of 52 frozen check groups; on every test of its packages, 6,815 of 6,826 cases give the original's result with three left-out parts put back.",
   "theme": "#050607",
   "nav": [
     [
