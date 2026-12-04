@@ -1,12 +1,12 @@
   <section class="rhead">
     <div class="wrap">
       <p class="chip"><i></i><a href="../../#repos">Demos</a><span>/</span>rea</p>
-      <h1 class="h2 grad">A rewritten header reader reads executables the same.</h1>
-      <p class="sub">rea is a reverse-engineering toolkit of a million lines. Asked for its core only, <i class="nz">nanolize</i> kept the domain core: the modules that read from the first bytes of an executable what format it is and which machine it is for, with the values they rest on. It rewrote those 72 modules and left the rest out: the repository's source has 96.9% fewer tokens. The nano code passes all 8 frozen check groups. Handed 26 released executables that no test uses, it answers each one as the original does.</p>
+      <h1 class="h2 grad">Rewritten header functions read executables the same.</h1>
+      <p class="sub">rea is a reverse-engineering toolkit of a million lines. Asked for its core only, <i class="nz">nanolize</i> rewrote 72 modules of its domain and kernel layers, kept what they lean on and left the rest out: the repository's source has 96.9% fewer tokens. The nano code passes all 8 frozen check groups. Handed 26 released executables that no test uses, its functions that read ELF, PE and DOS MZ headers answer each one as the original's do.</p>
       <article class="case" data-reveal>
         <header>
           <div><h3>rea</h3><span class="m">Reverse-engineering toolkit, one CLI and MCP server</span></div>
-          <p class="std"><span class="m">accepted on</span>Reads the same format and architecture from an executable</p>
+          <p class="std"><span class="m">accepted on</span>The same answers from its header functions, for the same executable</p>
         </header>
         <div class="figs">
           <p class="big"><b class="num">−96.9<small>%</small></b><span class="m">tokens of source code in the repository</span></p>
@@ -24,7 +24,7 @@
         <div class="rule"></div>
         <div class="shots viz">
           <div class="rl" data-rea="img/">
-            <p class="m">The two readers, running here: pick an executable, or try one of your own</p>
+            <p class="m">The header functions of each, running here: pick an executable, or try one of your own</p>
             <div class="rl-pick seg" role="group" aria-label="An executable to read"><label class="rl-drop"><input type="file" aria-label="An executable of your own: it is read in this window and sent nowhere">your own file</label></div>
             <div class="rl-hex"><code></code><span class="m"></span></div>
             <div class="ab">
@@ -34,19 +34,18 @@
             <p class="eq m"><i></i><span></span></p>
           </div>
           <div class="was">
-          <p class="m">26 released executables, none of them in a test: read as the original reads them</p>
-          <div class="hx" role="img" aria-label="A row for each format: the bytes its files begin with, the architectures the nano code read, and how many files gave the original's answer. ELF, 18 files: x86_64 (1), arm64 (1), arm (3), x86 (1), mips (8), powerpc (2), riscv (1), one for s390x, refused by both; PE, 4 files: x86_64 (1), arm64 (1), x86 (2); DOS MZ, 1 files: x86 (1); Mach-O, 2 files: x86_64 (1), arm64 (1); universal, 1 files: x86_64 + arm64 (1).">
-            <div><code>7F 45 4C 46</code><b>ELF</b><span><i>x86_64</i><i>arm64</i><i>arm ×3</i><i>x86</i><i>mips ×8</i><i>powerpc ×2</i><i>riscv</i><i class="no">s390x: refused by both</i></span><em>18 / 18</em></div>
+          <p class="m">26 released executables, none of them in a test: the header functions answer as the original's</p>
+          <div class="hx" role="img" aria-label="A row for each format: the bytes its files begin with, what the nano code's functions read, and how many files gave the original's answers. ELF, 18 files: x86_64 (1), arm64 (1), arm (3), x86 (1), mips (8), powerpc (2), riscv (1), and one for s390x, whose family neither names; PE, 4 files: x86_64 (1), arm64 (1), x86 (2); DOS MZ, 1 file; Mach-O, 3 files, which these functions do not read: both refuse them the same way.">
+            <div><code>7F 45 4C 46</code><b>ELF</b><span><i>x86_64</i><i>arm64</i><i>arm ×3</i><i>x86</i><i>mips ×8</i><i>powerpc ×2</i><i>riscv</i><i class="no">s390x: no family named by either</i></span><em>18 / 18</em></div>
             <div><code>4D 5A</code><b>PE</b><span><i>x86_64</i><i>arm64</i><i>x86 ×2</i></span><em>4 / 4</em></div>
-            <div><code>4D 5A</code><b>DOS MZ</b><span><i>x86</i></span><em>1 / 1</em></div>
-            <div><code>CF FA ED FE</code><b>Mach-O</b><span><i>x86_64</i><i>arm64</i></span><em>2 / 2</em></div>
-            <div><code>CA FE BA BE</code><b>universal</b><span><i>x86_64 + arm64</i></span><em>1 / 1</em></div>
+            <div><code>4D 5A</code><b>DOS MZ</b><span><i>no Windows header</i></span><em>1 / 1</em></div>
+            <div><code>CF FA ED FE</code><b>Mach-O</b><span><i class="no">not read by these functions: refused by both</i></span><em>3 / 3</em></div>
           </div>
           </div>
           <ul class="gate">
             <li><span>Released executables answered as the original answers</span><b>26 / 26</b></li>
-            <li><span>Damaged headers refused in the original's words</span><b>26 / 26</b></li>
-            <li><span>Install steps pass: dependencies, pack, install the package</span><b>3 / 3</b></li>
+            <li><span>Damaged headers answered as the original answers</span><b>26 / 26</b></li>
+            <li><span>Domain and kernel tests that start there: cases with the original's result</span><b>961 / 961</b></li>
           </ul>
         </div>
       </article>
@@ -57,11 +56,11 @@
     <div class="wrap">
       <div class="head">
         <h2 class="h2 grad">Twenty-six released executables, read the same.</h2>
-        <p class="lede">None of them is in any test. The original and the nano code were handed the same files and the same damaged headers, afterwards, and their answers were compared in full.</p>
+        <p class="lede">None of them is in any test. The original and the nano code were handed the same files and the same damaged headers, and the answers of their header functions were compared in full.</p>
       </div>
       <div class="scroll">
         <table class="rt">
-          <thead><tr><th scope="col">format</th><th scope="col">architecture, as read</th><th scope="col">executables</th><th scope="col">against the original</th></tr></thead>
+          <thead><tr><th scope="col">format</th><th scope="col">what the functions read</th><th scope="col">executables</th><th scope="col">against the original</th></tr></thead>
           <tbody>
             <tr><th scope="row">ELF</th><td data-l="read as">x86_64</td><td class="w" data-l="executables"><code>jq-linux-amd64</code></td><td data-l="against the original"><span class="v"><b class="ok">1 / 1</b></span></td></tr>
             <tr><th scope="row">ELF</th><td data-l="read as">arm64</td><td class="w" data-l="executables"><code>jq-linux-arm64</code></td><td data-l="against the original"><span class="v"><b class="ok">1 / 1</b></span></td></tr>
@@ -70,21 +69,19 @@
             <tr><th scope="row">ELF</th><td data-l="read as">mips</td><td class="w" data-l="executables"><code>jq-linux-mips</code>, <code>jq-linux-mips64</code>, <code>jq-linux-mips64el</code>, <code>jq-linux-mips64r6</code>, <code>jq-linux-mips64r6el</code>, <code>jq-linux-mipsel</code>, <code>jq-linux-mipsr6</code>, <code>jq-linux-mipsr6el</code></td><td data-l="against the original"><span class="v"><b class="ok">8 / 8</b></span></td></tr>
             <tr><th scope="row">ELF</th><td data-l="read as">powerpc</td><td class="w" data-l="executables"><code>jq-linux-powerpc</code>, <code>jq-linux-ppc64el</code></td><td data-l="against the original"><span class="v"><b class="ok">2 / 2</b></span></td></tr>
             <tr><th scope="row">ELF</th><td data-l="read as">riscv</td><td class="w" data-l="executables"><code>jq-linux-riscv64</code></td><td data-l="against the original"><span class="v"><b class="ok">1 / 1</b></span></td></tr>
-            <tr><th scope="row">ELF</th><td data-l="read as">refused: not an architecture rea reads</td><td class="w" data-l="executables"><code>jq-linux-s390x</code></td><td data-l="against the original"><span class="v"><b class="ok">1 / 1</b></span></td></tr>
+            <tr><th scope="row">ELF</th><td data-l="read as">no family named: machine 22</td><td class="w" data-l="executables"><code>jq-linux-s390x</code></td><td data-l="against the original"><span class="v"><b class="ok">1 / 1</b></span></td></tr>
             <tr><th scope="row">PE</th><td data-l="read as">x86_64</td><td class="w" data-l="executables"><code>jq-windows-amd64.exe</code></td><td data-l="against the original"><span class="v"><b class="ok">1 / 1</b></span></td></tr>
             <tr><th scope="row">PE</th><td data-l="read as">arm64</td><td class="w" data-l="executables"><code>jq-windows-arm64.exe</code></td><td data-l="against the original"><span class="v"><b class="ok">1 / 1</b></span></td></tr>
             <tr><th scope="row">PE</th><td data-l="read as">x86</td><td class="w" data-l="executables"><code>jq-windows-i386.exe</code>, <code>Newtonsoft.Json.dll</code></td><td data-l="against the original"><span class="v"><b class="ok">2 / 2</b></span></td></tr>
-            <tr><th scope="row">DOS MZ</th><td data-l="read as">x86</td><td class="w" data-l="executables"><code>upx-dos.exe</code></td><td data-l="against the original"><span class="v"><b class="ok">1 / 1</b></span></td></tr>
-            <tr><th scope="row">Mach-O</th><td data-l="read as">x86_64</td><td class="w" data-l="executables"><code>jq-macos-amd64</code></td><td data-l="against the original"><span class="v"><b class="ok">1 / 1</b></span></td></tr>
-            <tr><th scope="row">Mach-O</th><td data-l="read as">arm64</td><td class="w" data-l="executables"><code>jq-macos-arm64</code></td><td data-l="against the original"><span class="v"><b class="ok">1 / 1</b></span></td></tr>
-            <tr><th scope="row">Mach-O universal</th><td data-l="read as">x86_64 + arm64</td><td class="w" data-l="executables"><code>ninja-mac-universal</code></td><td data-l="against the original"><span class="v"><b class="ok">1 / 1</b></span></td></tr>
+            <tr><th scope="row">DOS MZ</th><td data-l="read as">the DOS header, no Windows header</td><td class="w" data-l="executables"><code>upx-dos.exe</code></td><td data-l="against the original"><span class="v"><b class="ok">1 / 1</b></span></td></tr>
+            <tr><th scope="row">Mach-O</th><td data-l="read as">not read: refused by both</td><td class="w" data-l="executables"><code>jq-macos-amd64</code>, <code>jq-macos-arm64</code>, <code>ninja-mac-universal</code></td><td data-l="against the original"><span class="v"><b class="ok">3 / 3</b></span></td></tr>
           </tbody>
           <tfoot>
             <tr><th scope="row">All executables</th><td></td><td></td><td data-l="against the original"><span class="v"><b class="ok">26 / 26</b></span></td></tr>
           </tfoot>
         </table>
       </div>
-      <p class="after">For MIPS, PowerPC and RISC-V the reader also reports the word size, the byte order and the ELF flags, and those are the same too. Neither version reads s390x: both refuse that file, in the same words.</p>
+      <p class="after">For an ELF file the functions give the word size, the byte order, the machine, the flags and every program header; for a PE file the machine and the optional header: 1,152 answers for the 26 files, each the same in both. The three Mach-O files are not read by these functions, which refuse them the same way in both.</p>
 
       <h3 class="sub-h">Damaged headers</h3>
       <div class="scroll">
@@ -102,13 +99,13 @@
           </tfoot>
         </table>
       </div>
-      <p class="after">Every one is refused, and the nano code gives the original's message word for word, for example “truncated ELF header: an ELF64 header needs 64 bytes; the file has 20”.</p>
+      <p class="after">The functions answer every one of them the same in both, and where they refuse they say it in the same words, for example “truncated ELF header: an ELF64 header needs 64 bytes; the file has 20”.</p>
 
       <ul class="kv">
         <li><span class="m">executables</span><span>jq 1.8.2 (22), UPX 5.3.1 (2), ninja 1.13.2 (1), Json.NET 13.0.3 (1), as released</span></li>
-        <li><span class="m">compared</span><span>The complete answer of the reader, <code>parseExecutableHeader</code>, for an x86-64 host and for an arm64 host</span></li>
+        <li><span class="m">compared</span><span>The complete answers of the 16 header functions both have, <code>readElfFixedHeader</code>, <code>readElfProgramHeader</code>, <code>readPeCoffHeader</code> and <code>readPeOptionalHeader</code> among them; each file whole, and as its first 4,096 bytes</span></li>
+        <li><span class="m">every machine value</span><span><code>elfArchitecture</code> called with each value of the machine field, 196,608 calls: the same in both</span></li>
         <li><span class="m">the original twice</span><span>Its second run gives the same answers</span></li>
-        <li><span class="m">rea's four test files</span><span>Run again on both: all 75 cases pass</span></li>
         <li><span class="m">environment</span><span>Node 22.23.5, each version with the dependencies of its own lockfile</span></li>
       </ul>
     </div>
@@ -120,21 +117,17 @@
         <h2 class="h2 grad">Eight check groups, frozen first.</h2>
         <p class="lede">Every group was frozen on the original before any nano code was written. The nano code passes all 8.</p>
       </div>
-      <h3 class="sub-h">Installed from nothing</h3>
+      <h3 class="sub-h">The repository's tests of the two layers</h3>
       <div class="scroll">
         <table class="rt">
-          <thead><tr><th scope="col">step</th><th scope="col">what it does</th><th scope="col">on the nano code</th></tr></thead>
+          <thead><tr><th scope="col">tests</th><th scope="col">test files</th><th scope="col">cases</th><th scope="col">with the original's result</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Install the dependencies</th><td class="w" data-l="what">npm, from the lockfile</td><td data-l="nano"><span class="v"><b class="ok">pass</b></span></td></tr>
-            <tr><th scope="row">Pack</th><td class="w" data-l="what"><code>npm pack</code> writes the package</td><td data-l="nano"><span class="v"><b class="ok">pass</b></span></td></tr>
-            <tr><th scope="row">Install the package</th><td class="w" data-l="what">From the file that was packed</td><td data-l="nano"><span class="v"><b class="ok">pass</b></span></td></tr>
+            <tr><th scope="row">Domain and kernel<span>every test file of the two layers that starts in the nano repository</span></th><td data-l="test files">70</td><td data-l="cases">961</td><td data-l="same"><span class="v"><b class="ok">961 / 961</b></span></td></tr>
+            <tr><th scope="row">Among them<span>the header, archive and kernel tests its README names</span></th><td data-l="test files">11</td><td data-l="cases">74</td><td data-l="same"><span class="v"><b class="ok">74 / 74</b></span></td></tr>
           </tbody>
-          <tfoot>
-            <tr><th scope="row">All steps</th><td></td><td data-l="nano"><span class="v"><b class="ok">3 / 3</b></span></td></tr>
-          </tfoot>
         </table>
       </div>
-      <p class="after">Every step runs in a new, empty directory. The release build is not among the steps: the original's own did not run on the machine that was used.</p>
+      <p class="after">Run afterwards on both. The other 575 test files of the two layers import a module that is not in the nano repository and do not start there.</p>
     </div>
   </section>
 
