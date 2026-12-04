@@ -2,17 +2,17 @@
     <div class="wrap">
       <p class="chip"><i></i><a href="../../#repos">Demos</a><span>/</span>accelerate</p>
       <h1 class="h2 grad">A rewritten accelerate trains to the same losses.</h1>
-      <p class="sub">accelerate is Python code. <i class="nz">nanolize</i> rewrote it with 43.6% fewer tokens and kept every capability. The nano code passes all 153 frozen behavior checks, and answers 6 of 6 inputs tried here exactly as the original does.</p>
+      <p class="sub">accelerate is Python code. <i class="nz">nanolize</i> rewrote it with 42.5% fewer tokens and kept every capability. The nano code passes all 153 frozen behavior checks, and answers 6 of 6 inputs tried here exactly as the original does.</p>
       <article class="case" data-reveal>
         <header>
           <div><h3>accelerate</h3><span class="m">PyTorch training on any device setup</span></div>
           <p class="std"><span class="m">accepted on</span>Trains to the same losses, to the last digit</p>
         </header>
         <div class="figs">
-          <p class="big"><b class="num">−43.6<small>%</small></b><span class="m">tokens of source and configuration written again</span></p>
+          <p class="big"><b class="num">−42.5<small>%</small></b><span class="m">tokens of source code written again</span></p>
           <div class="sz">
-            <div class="o"><span class="k">original</span><span class="track" style="--w:100%"><i></i></span><b>397,519 tokens</b></div>
-            <div class="nano"><span class="k">nano</span><span class="track" style="--w:56.37%"><i></i></span><b>224,069 tokens</b></div>
+            <div class="o"><span class="k">original</span><span class="track" style="--w:100%"><i></i></span><b>382,004 tokens</b></div>
+            <div class="nano"><span class="k">nano</span><span class="track" style="--w:57.47%"><i></i></span><b>219,543 tokens</b></div>
           </div>
           <ul class="gate">
             <li><span>Written again</span><b class="t">56 files into 51</b></li>
@@ -318,19 +318,19 @@ ValueError: We need an `offload_dir` to dispatch this model according to this `d
           <thead><tr><th scope="col">part of the repository</th><th scope="col">files</th><th scope="col">tokens</th><th scope="col">lines</th></tr></thead>
           <tbody>
             <tr><th scope="row">Written again<span>the library</span></th><td data-l="files"><span class="v"><b>51</b><i>56</i></span></td><td data-l="tokens"><span class="v"><b>162,865</b><i>268,503</i></span></td><td data-l="lines"><span class="v"><b>18,010</b><i>29,272</i></span></td></tr>
-            <tr><th scope="row">Examples, benchmarks, scripts and configuration<span>written again</span></th><td></td><td data-l="tokens"><span class="v"><b>61,204</b><i>129,016</i></span></td><td></td></tr>
+            <tr><th scope="row">Examples, benchmarks and scripts<span>written again</span></th><td></td><td data-l="tokens"><span class="v"><b>56,678</b><i>113,501</i></span></td><td></td></tr>
             <tr><th scope="row">Kept as the original<span>the same bytes in both; not counted</span></th><td data-l="files">27</td><td data-l="tokens">54,523</td><td data-l="lines">6,388</td></tr>
           </tbody>
           <tfoot>
-            <tr><th scope="row">Counted in the figure above</th><td></td><td data-l="tokens"><span class="v"><b>224,069</b><i>397,519</i></span></td><td></td></tr>
+            <tr><th scope="row">Counted in the figure above</th><td></td><td data-l="tokens"><span class="v"><b>219,543</b><i>382,004</i></span></td><td></td></tr>
           </tfoot>
         </table>
       </div>
-      <p class="after">Source and configuration files, without tests. Where two figures stand in a cell, the nano code's is over the original's.</p>
+      <p class="after">Source files, without tests. Where two figures stand in a cell, the nano code's is over the original's.</p>
 
       <ul class="kv">
         <li><span class="m">language</span><span>Python</span></li>
-        <li><span class="m">source and configuration</span><span>397,519 to 224,069 tokens <em>(−43.6%)</em></span></li>
+        <li><span class="m">source</span><span>382,004 to 219,543 tokens <em>(−42.5%)</em></span></li>
         <li><span class="m">written again</span><span>268,503 to 162,865 tokens <em>(−39.3%)</em></span></li>
         <li><span class="m">frozen first</span><span>153 behavior checks; the nano code passes all</span></li>
         <li><span class="m">capabilities</span><span>All 49 of the repository are kept; none was dropped</span></li>

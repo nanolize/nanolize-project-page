@@ -65,8 +65,7 @@
      its own packages, modules, functions and classes, the readout counts its own checks, and the share of the
      760 stars that stays is its real ratio (Detectron2: 368,720 of 576,472 tokens, 486 stars; a library: the
      share of its tokens that is left). The graph itself is illustrative. The nanolized side at the end is the
-     delivered repository's own tree and code for detectron2 and tqdm, and an illustration for the other seven
-     (CODES: real).
+     delivered repository's own tree and code for all nine (CODES: real).
      The sky answers the pointer: stars and lines near it brighten and lean away (what was removed does not
      show again under it: design 14), and a click sends a ripple through the sky.
      In the address: ?t=seconds freezes the scene at that moment (for screenshots) and shows the neuron for
@@ -136,12 +135,11 @@
        one file of its tree, as they stand in its source (file: which one; orig: the lines; the passages were
        picked for being long-winded). The loop ends on the nanolized repository, the mirror of the opening: its
        file tree (root: its folder; tree: its rows, written as in TREES; every row of it is shown) and the same
-       passage as it reads there (nfile, nano: about half as many lines). real: true where the nano side is
-       nanolize's own output (detectron2 and tqdm: the tree and the lines of the delivered repositories); for
-       the other seven no nanolized repository was at hand, and their nano side is an illustration, a compact
-       rewrite of the passage made by hand, with the tree the original's own paths. The table is written out of
-       the design workspace's ref/code/NAME.json (which also name each source's licence) by its gen_codes.py:
-       change it there, not here. */
+       passage as it reads there (nfile, nano: about half as many lines). real: true: the nano side is
+       nanolize's own output for all nine, the tree and the lines of the delivered repositories
+       (github.com/nanolize/NAME-nano; the lines are one run of the named file, as they stand there). The table is
+       written out of the design workspace's ref/code/NAME.json (which also name each source's licence): change
+       it there, not here. */
     const CODES = {
       /* codes:begin */
       'detectron2': { file: 'detectron2/modeling/backbone/resnet.py', real: true, root: 'detectron2-nano/', tree: '1detectron2/ 2modeling/ 3backbone/ 4fpn.py 4resnet.py 2structures/ 3boxes.py 3instances.py 1setup.py', nfile: 'detectron2/modeling/backbone/resnet.py',
@@ -240,7 +238,13 @@ def build_resnet_backbone(cfg, input_shape):
         bottleneck_channels *= 2
         stages.append(blocks)
     return ResNet(stem, stages, out_features=out_features, freeze_at=freeze_at)`,
-        nano: `def build_resnet_backbone(cfg, input_shape):
+        nano: `def make_stage(*args, **kwargs):
+    """Deprecated alias of ResNet.make_stage."""
+    return ResNet.make_stage(*args, **kwargs)
+
+
+@BACKBONE_REGISTRY.register()
+def build_resnet_backbone(cfg, input_shape):
     resnets = cfg.MODEL.RESNETS
     norm = resnets.NORM
     stem = BasicStem(
@@ -256,7 +260,7 @@ def build_resnet_backbone(cfg, input_shape):
     deform_on_per_stage = resnets.DEFORM_ON_PER_STAGE
     assert res5_dilation in {1, 2}, "res5_dilation cannot be {}.".format(res5_dilation)
 
-    num_blocks_per_stage = _NUM_BLOCKS_PER_STAGE[depth]
+    num_blocks_per_stage = _BLOCKS_PER_STAGE[depth]
     basic = depth in [18, 34]
     if basic:
         assert out_channels == 64, "Must set MODEL.RESNETS.RES2_OUT_CHANNELS = 64 for R18/R34"
@@ -268,34 +272,27 @@ def build_resnet_backbone(cfg, input_shape):
 
     stages = []
     for idx, num_blocks in enumerate(num_blocks_per_stage):
-        # Only res5 is dilated, and it then keeps the stride of res4.
         dilation = res5_dilation if idx == 3 else 1
-        first_stride = 1 if idx == 0 or (idx == 3 and dilation == 2) else 2
+        # res2 follows the stem's pooling and a dilated res5 keeps its resolution.
+        first_stride = 1 if idx == 0 or dilation == 2 else 2
         stage_kargs = {
             "num_blocks": num_blocks,
             "stride_per_block": [first_stride] + [1] * (num_blocks - 1),
             "in_channels": in_channels,
             "out_channels": out_channels,
             "norm": norm,
-            "block_class": BasicBlock,
         }
-        if not basic:
+        if basic:
+            stage_kargs["block_class"] = BasicBlock
+        else:
             stage_kargs.update(
                 block_class=BottleneckBlock,
                 bottleneck_channels=bottleneck_channels,
                 stride_in_1x1=resnets.STRIDE_IN_1X1,
                 dilation=dilation,
                 num_groups=num_groups,
-            )
-            if deform_on_per_stage[idx]:
-                stage_kargs.update(
-                    block_class=DeformBottleneckBlock,
-                    deform_modulated=resnets.DEFORM_MODULATED,
-                    deform_num_groups=resnets.DEFORM_NUM_GROUPS,
-                )
-        stages.append(ResNet.make_stage(**stage_kargs))
-        in_channels = out_channels` },
-      'bidict': { file: 'bidict/_base.py', real: false, root: 'bidict-nano/', tree: '1bidict/ 2__init__.py 2_abc.py 2_base.py 2_bidict.py 2_frozen.py 2_orderedbidict.py 1pyproject.toml', nfile: 'bidict/_base.py',
+            )` },
+      'bidict': { file: 'bidict/_base.py', real: true, root: 'bidict-nano/', tree: '1bidict/ 2__init__.py 2_abc.py 2_base.py 2_bidict.py 2_frozen.py 2_orderedbidict.py 1pyproject.toml', nfile: 'bidict/_base.py',
         orig: `    def _dedup(self, key: KT, val: VT, on_dup: OnDup) -> DedupResult[KT, VT]:
         """Check *key* and *val* for any duplication in self.
 
@@ -395,61 +392,59 @@ def build_resnet_backbone(cfg, input_shape):
             invm_del(oldval)
             if unwrites is not None:
                 unwrites.append((invm_set, oldval, newkey))`,
-        nano: `    def _dedup(self, key: KT, val: VT, on_dup: OnDup) -> DedupResult[KT, VT]:
-        """Return None if (key, val) is a no-op as per *on_dup*,
-        else the *(oldkey, oldval)* that writing it replaces."""
-        oldval: OVT[VT] = self._fwdm.get(key, MISSING)
-        oldkey: OKT[KT] = self._invm.get(val, MISSING)
-        isdupkey = oldval is not MISSING
-        isdupval = oldkey is not MISSING
-        if not (isdupkey or isdupval):
-            return oldkey, oldval
-        if isdupkey and isdupval and self._fwdm[oldkey] is oldval:
-            return None  # (key, val) is already an item
-        # on_dup.val decides, unless only the key is a duplicate.
-        action = on_dup.val if isdupval else on_dup.key
-        if action is RAISE:
-            if not isdupval:
-                raise KeyDuplicationError(key)
-            if not isdupkey:
-                raise ValueDuplicationError(val)
-            raise KeyAndValueDuplicationError(key, val)
-        return None if action is DROP_NEW else (oldkey, oldval)
+        nano: `    def _dedup(self, key: KT, val: VT, on_dup: OnDup) -> tuple[t.Any, t.Any] | None:
+        """Return the (oldkey, oldval) that writing (key, val) replaces, each MISSING if there is none.
 
-    def _write(
-        self,
-        newkey: KT,
-        newval: VT,
-        oldkey: OKT[KT],
-        oldval: OVT[VT],
-        unwrites: Unwrites | None,
-    ) -> None:
-        """Insert the item; log how to undo it in *unwrites*."""
+        Return None if nothing is to be written: the item is already contained, or *on_dup* drops it.
+        """
+        fwdm = self._fwdm
+        oldval = fwdm.get(key, MISSING)
+        oldkey = self._invm.get(val, MISSING)
+        if oldkey is MISSING:
+            if oldval is MISSING:
+                return oldkey, oldval
+            action, error, args = on_dup.key, KeyDuplicationError, (key,)
+        elif oldval is MISSING:
+            action, error, args = on_dup.val, ValueDuplicationError, (val,)
+        elif fwdm[oldkey] is oldval:
+            return None
+        else:
+            action, error, args = on_dup.val, KeyAndValueDuplicationError, (key, val)
+        if action is RAISE:
+            raise error(*args)
+        if action is DROP_NEW:
+            return None
+        assert action is DROP_OLD
+        return oldkey, oldval
+
+    def _write(self, newkey: KT, newval: VT, oldkey: t.Any, oldval: t.Any, unwrites: Unwrites | None) -> None:
+        """Insert (newkey, newval), given what :meth:\`_dedup\` returned, recording how to undo it in *unwrites*.
+
+        Each undo is recorded as soon as its write succeeds, since a backing mapping may reject a write.
+        """
         fwdm, invm = self._fwdm, self._invm
-        fwdm_set, invm_set = fwdm.__setitem__, invm.__setitem__
-        fwdm_del, invm_del = fwdm.__delitem__, invm.__delitem__
-        undo = unwrites if unwrites is not None else []
-        isdupkey = oldval is not MISSING
-        isdupval = oldkey is not MISSING
-        undo_fwdm = (fwdm_del, newkey)
-        undo_invm = (invm_del, newval)
-        if isdupkey:
-            newkey = invm[oldval]  # keep the contained key
-            undo_fwdm = (fwdm_set, newkey, oldval)
-        if isdupval:
-            newval = fwdm[oldkey]  # keep the contained value
-            undo_invm = (invm_set, newval, oldkey)
-        fwdm_set(newkey, newval)
-        undo.append(undo_fwdm)
-        invm_set(newval, newkey)
-        undo.append(undo_invm)
-        if isdupval:  # the item that had newval goes
-            fwdm_del(oldkey)
-            undo.append((fwdm_set, oldkey, newval))
-        if isdupkey:  # the inverse item that had newkey goes
-            invm_del(oldval)
-            undo.append((invm_set, oldval, newkey))` },
-      'click': { file: 'src/click/core.py', real: false, root: 'click-nano/', tree: '1src/ 2click/ 3__init__.py 3core.py 3decorators.py 3termui.py 3types.py 1pyproject.toml', nfile: 'src/click/core.py',
+        dupkey, dupval = oldval is not MISSING, oldkey is not MISSING
+        # Adopt the contained objects, as a dict keeps the key it has, so that both backing mappings hold the same ones.
+        if dupkey:
+            newkey = invm[oldval]
+        if dupval:
+            newval = fwdm[oldkey]
+        # Delete before writing, so that undoing deletes the new entries before restoring old ones equal to them.
+        if dupval:
+            del fwdm[oldkey]
+            if unwrites is not None:
+                unwrites.append((fwdm.__setitem__, oldkey, newval))
+        if dupkey:
+            del invm[oldval]
+            if unwrites is not None:
+                unwrites.append((invm.__setitem__, oldval, newkey))
+        fwdm[newkey] = newval
+        if unwrites is not None:
+            unwrites.append((fwdm.__setitem__, newkey, oldval) if dupkey else (fwdm.__delitem__, newkey))
+        invm[newval] = newkey
+        if unwrites is not None:
+            unwrites.append((invm.__setitem__, newval, oldkey) if dupval else (invm.__delitem__, newval))` },
+      'click': { file: 'src/click/core.py', real: true, root: 'click-nano/', tree: '1src/ 2click/ 3__init__.py 3core.py 3decorators.py 3termui.py 3types.py 1pyproject.toml', nfile: 'src/click/core.py',
         orig: `    def __init__(
         self,
         command: Command,
@@ -567,42 +562,44 @@ def build_resnet_backbone(cfg, input_shape):
         color: bool | None = None,
         show_default: bool | None = None,
     ) -> None:
-        def inherit(value: t.Any, src: t.Any, name: str) -> t.Any:
-            """An unset option takes the value its source has."""
-            unset = value is None and src is not None
-            return getattr(src, name) if unset else value
+        def inherit(value: t.Any, attr: str, source: t.Any = parent) -> t.Any:
+            if value is None and source is not None:
+                return getattr(source, attr)
+            return value
 
         self.parent = parent
         self.command = command
         self.info_name = info_name
-        #: Parsed values by parameter name; leftover arguments.
+        # Values by parameter name, without the parameters that do not
+        # expose their value.
         self.params = {}
+        # The arguments parsing left over.
         self.args = []
+        # A group's arguments that name and belong to its subcommands.
         self._protected_args = []
         self._opt_prefixes = set(parent._opt_prefixes) if parent else set()
-        #: The user object; metadata shared with the parent.
-        self.obj = inherit(obj, parent, "obj")
+        self.obj = inherit(obj, "obj")
         self._meta = getattr(parent, "meta", {})
-        parent_map = getattr(parent, "default_map", None)
-        if default_map is None and info_name is not None:
-            if parent_map is not None:
-                default_map = parent_map.get(info_name)
+
+        if (
+            default_map is None
+            and info_name is not None
+            and parent is not None
+            and parent.default_map is not None
+        ):
+            default_map = parent.default_map.get(info_name)
+
         self.default_map = default_map
-        #: The subcommand about to run ("*" if chained), or None.
+        # The name of the subcommand a group is about to run, "*" for the
+        # subcommands of a chained group, None for none.
         self.invoked_subcommand = None
-        self.terminal_width = inherit(
-            terminal_width, parent, "terminal_width"
-        )
-        self.max_content_width = inherit(
-            max_content_width, parent, "max_content_width"
-        )
-        self.allow_extra_args = inherit(
-            allow_extra_args, command, "allow_extra_args"
-        )
+        self.terminal_width = inherit(terminal_width, "terminal_width")
+        self.max_content_width = inherit(max_content_width, "max_content_width")
+        self.allow_extra_args = inherit(allow_extra_args, "allow_extra_args", command)
         self.allow_interspersed_args = inherit(
-            allow_interspersed_args, command, "allow_interspersed_args"
+            allow_interspersed_args, "allow_interspersed_args", command
         )` },
-      'more-itertools': { file: 'more_itertools/more.py', real: false, root: 'more-itertools-nano/', tree: '1more_itertools/ 2__init__.py 2more.py 2recipes.py 1LICENSE 1pyproject.toml 1README.rst', nfile: 'more_itertools/more.py',
+      'more-itertools': { file: 'more_itertools/more.py', real: true, root: 'more-itertools-nano/', tree: '1more_itertools/ 2__init__.py 2more.py 2recipes.py 1LICENSE 1pyproject.toml 1README.rst', nfile: 'more_itertools/more.py',
         orig: `def _islice_helper(it, s):
     start = s.start
     stop = s.stop
@@ -713,55 +710,55 @@ def build_resnet_backbone(cfg, input_shape):
 
             yield from cache[i::step]`,
         nano: `def _islice_helper(it, s):
-    """Yield the items of iterator *it* selected by slice *s*.
-
-    Negative indices need a cache, kept as small as possible.
-    """
-    if s.step == 0:
-        raise ValueError(
-            'step argument must be a non-zero integer or None.'
-        )
-    start, stop, step = s.start, s.stop, s.step or 1
-
+    """Slices an iterator as a list would be, reading no more than needed."""
+    start, stop, step = s.start, s.stop, s.step
+    if step == 0:
+        raise ValueError('step argument must be a non-zero integer or None.')
+    step = step or 1
     if step > 0:
         start = start or 0
         if start < 0:
-            # Keep the last -start items, then slice inside them.
-            tail, size = _tail_and_size(it, -start)
-            i, j, _ = s.indices(size)
-            yield from islice(tail, 0, max(j - i, 0), step)
+            cache = deque(maxlen=-start)
+            size = ilen(map(cache.append, it))
+            if stop is None:
+                stop = size
+            elif stop < 0:
+                stop += size
+            # Popping lets go of each cached item as soon as it is passed.
+            for i in range(min(stop, size) - (size - len(cache))):
+                if i % step:
+                    cache.popleft()
+                else:
+                    yield cache.popleft()
         elif stop is not None and stop < 0:
-            # Hold back a window of -stop items while iterating.
-            head = islice(it, start, start - stop)
-            window = deque(head, maxlen=-stop)
-            for index, item in enumerate(it):
-                held = window.popleft()
-                window.append(item)
-                if index % step == 0:
-                    yield held
+            consume(it, start)
+            cache = deque(islice(it, -stop))
+            for i, item in enumerate(it):
+                if i % step:
+                    cache.popleft()
+                else:
+                    yield cache.popleft()
+                cache.append(item)
         else:
             yield from islice(it, start, stop, step)
     elif stop is not None and stop < 0:
-        # Only the items after stop can be selected: keep those.
-        tail, size = _tail_and_size(it, -stop - 1)
-        i, j, _ = s.indices(size)
-        if i > j:
-            yield from list(tail)[i - j - 1::step]
+        cache = deque(maxlen=-stop - 1)
+        size = ilen(map(cache.append, it))
+        if start is None or start < 0:
+            yield from list(cache)[start:stop:step]
+        else:
+            yield from list(cache)[min(start - size, -1) :: step]
     else:
-        # Skip up to stop, read up to start, then walk backwards.
-        start = -1 if start is None else start
-        skip = 0 if stop is None else stop + 1
-        end = None if start < 0 else max(start + 1, skip)
-        head = list(islice(it, skip, end))
-        yield from head[start if start < 0 else None::step]
-
-
-def _tail_and_size(it, n):
-    """Return the last n items of *it* and its total length."""
-    counter = count(1)
-    tail = deque(compress(it, counter), maxlen=n)
-    return tail, next(counter) - 1` },
-      'packaging': { file: 'src/packaging/tags.py', real: false, root: 'packaging-nano/', tree: '1src/ 2packaging/ 3markers.py 3requirements.py 3specifiers.py 3tags.py 3utils.py 3version.py 1pyproject.toml', nfile: 'src/packaging/tags.py',
+        if stop is not None:
+            consume(it, stop + 1)
+        if start is None or start < 0:
+            n = None
+        else:
+            n = start + 1 if stop is None else max(start - stop, 0)
+            start = None
+        cache = take(n, it)
+        yield from cache[start::step]` },
+      'packaging': { file: 'src/packaging/tags.py', real: true, root: 'packaging-nano/', tree: '1src/ 2packaging/ 3markers.py 3requirements.py 3specifiers.py 3tags.py 3utils.py 3version.py 1pyproject.toml', nfile: 'src/packaging/tags.py',
         orig: `def _cpython_abis(py_version: PythonVersion, warn: bool = False) -> Iterator[str]:
     py_version = tuple(py_version)  # To allow for version comparison.
     version = _version_nodot(py_version[:2])
@@ -872,26 +869,33 @@ def cpython_tags(
                     # principle abi3t wheels are possible for older limited API
                     # versions, so allow things like ("cp37", "abi3t", "platform")
                     yield Tag(interpreter, "abi3t", platform_)`,
-        nano: `def _cpython_abis(
-    py_version: PythonVersion, warn: bool = False
-) -> Iterator[str]:
-    """Yield the ABI tags of the running CPython build."""
+        nano: `def _cpython_abis(py_version: PythonVersion, warn: bool = False) -> Iterator[str]:
+    py_version = tuple(py_version)
     version = _version_nodot(py_version[:2])
-    debug = _get_config_var("Py_DEBUG", warn)
-    if debug is None:
-        # Windows does not set Py_DEBUG: look for a debug build.
-        debug = (
-            hasattr(sys, "gettotalrefcount")
-            or "_d.pyd" in EXTENSION_SUFFIXES
-        )
-    threading = ""
-    if tuple(py_version) >= (3, 13):
-        if _get_config_var("Py_GIL_DISABLED", warn):
-            threading = "t"
-    if debug:
-        yield f"cp{version}{threading}d"
-    # Debug builds can also load "normal" extension modules.
-    yield f"cp{version}{threading}"
+    threading = debug = pymalloc = ucs4 = ""
+    with_debug = _get_config_var("Py_DEBUG", warn)
+    # Windows has no Py_DEBUG config variable; debug builds show in other ways.
+    if with_debug or (
+        with_debug is None
+        and (hasattr(sys, "gettotalrefcount") or "_d.pyd" in EXTENSION_SUFFIXES)
+    ):
+        debug = "d"
+    if py_version >= (3, 13) and _get_config_var("Py_GIL_DISABLED", warn):
+        threading = "t"
+    if py_version < (3, 8):
+        with_pymalloc = _get_config_var("WITH_PYMALLOC", warn)
+        if with_pymalloc or with_pymalloc is None:
+            pymalloc = "m"
+        if py_version < (3, 3):
+            unicode_size = _get_config_var("Py_UNICODE_SIZE", warn)
+            if unicode_size == 4 or (
+                unicode_size is None and sys.maxunicode == 0x10FFFF
+            ):
+                ucs4 = "u"
+    yield f"cp{version}{threading}{debug}{pymalloc}{ucs4}"
+    if py_version >= (3, 8) and debug:
+        # debug builds of 3.8+ also load extensions built without debug
+        yield f"cp{version}{threading}"
 
 
 def cpython_tags(
@@ -901,33 +905,27 @@ def cpython_tags(
     *,
     warn: bool = False,
 ) -> Iterator[Tag]:
-    """Yield the tags CPython supports, best match first."""
-    python_version = python_version or sys.version_info[:2]
+    if not python_version:
+        python_version = sys.version_info[:2]
+
     interpreter = f"cp{_version_nodot(python_version[:2])}"
-    full = len(python_version) > 1
+
     if abis is None:
-        abis = _cpython_abis(python_version, warn) if full else []
+        abis = _cpython_abis(python_version, warn) if len(python_version) > 1 else []
     abis = list(abis)
     threading = _is_threaded_cpython(abis)
-    abi3 = "abi3t" if threading else "abi3"
-    has_abi3 = full and tuple(python_version) >= (3, 2)
-    if platforms is None:
-        platforms = platform_tags()
-    platforms = list(platforms)
+    # these are yielded after the specific ABIs, whatever the caller passed
+    for explicit_abi in ("abi3", "abi3t", "none") if threading else ("abi3", "none"):
+        if explicit_abi in abis:
+            abis.remove(explicit_abi)
 
-    for abi in abis:
-        if abi in (abi3, "abi3", "none"):
-            continue  # the stable ABIs and "none" come later
-        yield from (Tag(interpreter, abi, p) for p in platforms)
-    if has_abi3:
-        yield from (Tag(interpreter, abi3, p) for p in platforms)
-    yield from (Tag(interpreter, "none", p) for p in platforms)
-    if has_abi3:
-        major = python_version[0]
-        for minor in range(python_version[1] - 1, 1, -1):
-            older = f"cp{_version_nodot((major, minor))}"
-            yield from (Tag(older, abi3, p) for p in platforms)` },
-      'python-dotenv': { file: 'src/dotenv/main.py', real: false, root: 'python-dotenv-nano/', tree: '1src/ 2dotenv/ 3__init__.py 3cli.py 3main.py 3parser.py 3variables.py 1pyproject.toml 1README.md', nfile: 'src/dotenv/main.py',
+    platforms = list(platform_tags() if platforms is None else platforms)
+    stable_abis = [
+        abi
+        for abi, applies in (("abi3", _abi3_applies), ("abi3t", _abi3t_applies))
+        if applies(python_version, threading)
+    ]` },
+      'python-dotenv': { file: 'src/dotenv/main.py', real: true, root: 'python-dotenv-nano/', tree: '1src/ 2dotenv/ 3__init__.py 3cli.py 3main.py 3parser.py 3variables.py 1pyproject.toml', nfile: 'src/dotenv/main.py',
         orig: `def find_dotenv(
     filename: str = ".env",
     raise_error_if_not_found: bool = False,
@@ -1027,62 +1025,59 @@ def load_dotenv(
         encoding=encoding,
     )
     return dotenv.set_as_environment_variables()`,
-        nano: `def _is_interactive() -> bool:
-    """True in a REPL or notebook: __main__ has no __file__."""
-    if hasattr(sys, "ps1") or hasattr(sys, "ps2"):
-        return True
-    main = sys.modules.get("__main__")
-    return main is not None and not hasattr(main, "__file__")
-
-
-def find_dotenv(
+        nano: `def find_dotenv(
     filename: str = ".env",
     raise_error_if_not_found: bool = False,
     usecwd: bool = False,
 ) -> str:
-    """Search upward for \`filename\`; return "" if not found."""
-    frozen = getattr(sys, "frozen", False)
-    if usecwd or _is_interactive() or sys.gettrace() or frozen:
-        start = os.getcwd()
+    filename = os.path.expanduser(filename)
+    if (
+        usecwd
+        or _is_interactive()
+        or sys.gettrace() is not None
+        or getattr(sys, "frozen", False)
+    ):
+        directory = os.getcwd()
     else:
-        # Start from the first calling file outside this module.
+        # Start from the first caller outside this module whose file exists.
         frame = sys._getframe()
-        name = frame.f_code.co_filename
-        while name == __file__ or not os.path.exists(name):
+        while frame.f_code.co_filename == __file__ or not os.path.exists(
+            frame.f_code.co_filename
+        ):
+            assert frame.f_back is not None
             frame = frame.f_back
-            name = frame.f_code.co_filename
-        start = os.path.dirname(os.path.abspath(name))
-    for dirname in _walk_to_root(start):
-        path = os.path.join(dirname, filename)
+        directory = os.path.dirname(os.path.abspath(frame.f_code.co_filename))
+
+    start = pathlib.Path(directory)
+    for directory in (start, *start.parents):
+        path = os.path.join(directory, filename)
         if _is_file_or_fifo(path):
             return path
     if raise_error_if_not_found:
-        raise OSError("File not found")
+        raise IOError("File not found")
     return ""
 
 
 def load_dotenv(
-    dotenv_path: StrPath | None = None,
-    stream: IO[str] | None = None,
+    dotenv_path: Optional[StrPath] = None,
+    stream: Optional[IO[str]] = None,
     verbose: bool = False,
     override: bool = False,
     interpolate: bool = True,
-    encoding: str | None = "utf-8",
+    encoding: Optional[str] = "utf-8",
 ) -> bool:
-    """Load the variables of a .env file into os.environ."""
-    if _load_dotenv_disabled():
+    disabled = os.environ.get("PYTHON_DOTENV_DISABLED", "").casefold()
+    if disabled in ("1", "true", "t", "yes", "y"):
         logger.debug(
-            "python-dotenv: .env loading disabled by "
-            "PYTHON_DOTENV_DISABLED environment variable"
+            "python-dotenv: .env loading disabled by PYTHON_DOTENV_DISABLED environment variable"
         )
         return False
     if dotenv_path is None and stream is None:
         dotenv_path = find_dotenv()
     return DotEnv(
-        dotenv_path, stream, verbose,
-        encoding, interpolate, override,
+        dotenv_path, stream, verbose, encoding, interpolate, override
     ).set_as_environment_variables()` },
-      'requests': { file: 'src/requests/adapters.py', real: false, root: 'requests-nano/', tree: '1src/ 2requests/ 3__init__.py 3adapters.py 3api.py 3models.py 3sessions.py 3utils.py 1pyproject.toml', nfile: 'src/requests/adapters.py',
+      'requests': { file: 'src/requests/adapters.py', real: true, root: 'requests-nano/', tree: '1src/ 2requests/ 3__init__.py 3adapters.py 3api.py 3models.py 3sessions.py 3utils.py 1pyproject.toml', nfile: 'src/requests/adapters.py',
         orig: `    def cert_verify(
         self, conn: Any, url: str, verify: _t.VerifyType, cert: _t.CertType
     ) -> None:
@@ -1179,61 +1174,58 @@ def load_dotenv(
 
         return response`,
         nano: `    def cert_verify(
-        self,
-        conn: Any,
-        url: str,
-        verify: _t.VerifyType,
-        cert: _t.CertType,
+        self, conn: Any, url: str, verify: _t.VerifyType, cert: _t.CertType
     ) -> None:
-        """Set the TLS options of a urllib3 connection."""
+        """Set the verification and client certificate settings on a urllib3
+        connection; \`\`verify\`\` and \`\`cert\`\` as for \`\`send\`\`.
+        """
         if url.lower().startswith("https") and verify:
-            ca = DEFAULT_CA_BUNDLE_PATH if verify is True else verify
-            if not ca or not os.path.exists(ca):
+            cert_loc = verify if verify is not True else None
+            if not cert_loc:
+                cert_loc = DEFAULT_CA_BUNDLE_PATH
+
+            if not cert_loc or not os.path.exists(cert_loc):
                 raise OSError(
-                    "Could not find a suitable TLS CA "
-                    f"certificate bundle, invalid path: {ca}"
+                    f"Could not find a suitable TLS CA certificate bundle, "
+                    f"invalid path: {cert_loc}"
                 )
+
             conn.cert_reqs = "CERT_REQUIRED"
-            if os.path.isdir(ca):
-                conn.ca_cert_dir = ca
+            if os.path.isdir(cert_loc):
+                conn.ca_cert_dir = cert_loc
             else:
-                conn.ca_certs = ca
+                conn.ca_certs = cert_loc
         else:
             conn.cert_reqs = "CERT_NONE"
-            conn.ca_certs = conn.ca_cert_dir = None
+            conn.ca_certs = None
+            conn.ca_cert_dir = None
 
-        if not cert:
-            return
-        if isinstance(cert, (str, bytes)):
-            cert = (cert, None)
-        conn.cert_file, conn.key_file = cert[0], cert[1]
-        for kind, path in zip(("certificate", "key"), cert):
-            if path and not os.path.exists(path):
+        if cert:
+            if isinstance(cert, basestring):
+                conn.cert_file = cert
+                conn.key_file = None
+            else:
+                conn.cert_file = cert[0]
+                conn.key_file = cert[1]
+            if conn.cert_file and not os.path.exists(conn.cert_file):
                 raise OSError(
-                    f"Could not find the TLS {kind} file, "
-                    f"invalid path: {path}"
+                    f"Could not find the TLS certificate file, "
+                    f"invalid path: {conn.cert_file}"
+                )
+            if conn.key_file and not os.path.exists(conn.key_file):
+                raise OSError(
+                    f"Could not find the TLS key file, invalid path: {conn.key_file}"
                 )
 
-    def build_response(
-        self, req: PreparedRequest, resp: Any
-    ) -> Response:
-        """Build a Response from a urllib3 response."""
-        headers = CaseInsensitiveDict(getattr(resp, "headers", {}))
+    def build_response(self, req: PreparedRequest, resp: Any) -> Response:
         response = Response()
+
         response.status_code = getattr(resp, "status", None)
-        response.headers = headers
-        response.encoding = get_encoding_from_headers(headers)
+        response.headers = CaseInsensitiveDict(getattr(resp, "headers", {}))
+        response.encoding = get_encoding_from_headers(response.headers)
         response.raw = resp
-        response.reason = resp.reason
-        if isinstance(req.url, bytes):
-            response.url = req.url.decode("utf-8")
-        else:
-            response.url = req.url
-        extract_cookies_to_jar(response.cookies, req, resp)
-        response.request = req
-        response.connection = self
-        return response` },
-      'tomli': { file: 'src/tomli/_parser.py', real: false, root: 'tomli-nano/', tree: '1src/ 2tomli/ 3__init__.py 3_parser.py 3_re.py 1pyproject.toml 1README.md', nfile: 'src/tomli/_parser.py',
+        response.reason = response.raw.reason` },
+      'tomli': { file: 'src/tomli/_parser.py', real: true, root: 'tomli-nano/', tree: '1src/ 2tomli/ 3__init__.py 3_parser.py 3_re.py 1pyproject.toml 1README.md', nfile: 'src/tomli/_parser.py',
         orig: `class TOMLDecodeError(ValueError):
     """An error raised if a document is not valid TOML.
 
@@ -1345,58 +1337,53 @@ def loads(__s: str, *, parse_float: ParseFloat = float) -> dict[str, Any]:
             pos += 1
             continue`,
         nano: `class TOMLDecodeError(ValueError):
-    """An error raised if a document is not valid TOML."""
+    def __init__(
+        self,
+        msg: str | type[DEPRECATED_DEFAULT] = DEPRECATED_DEFAULT,
+        doc: str | type[DEPRECATED_DEFAULT] = DEPRECATED_DEFAULT,
+        pos: Pos | type[DEPRECATED_DEFAULT] = DEPRECATED_DEFAULT,
+        *args: Any,
+    ):
+        if (
+            args
+            or not isinstance(msg, str)
+            or not isinstance(doc, str)
+            or not isinstance(pos, int)
+        ):
+            import warnings
 
-    def __init__(self, msg: str, doc: str, pos: Pos) -> None:
-        lineno = doc.count("\\n", 0, pos) + 1
-        colno = pos - doc.rfind("\\n", 0, pos)
-        at = f"line {lineno}, column {colno}"
-        if pos >= len(doc):
-            at = "end of document"
-        super().__init__(f"{msg} (at {at})")
-        self.msg, self.doc, self.pos = msg, doc, pos
-        self.lineno, self.colno = lineno, colno
+            warnings.warn(
+                "Free-form arguments for TOMLDecodeError are deprecated. "
+                "Please set 'msg' (str), 'doc' (str) and 'pos' (int) arguments only.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            given = [arg for arg in (msg, doc, pos) if arg is not DEPRECATED_DEFAULT]
+            ValueError.__init__(self, *given, *args)
+            return
+
+        self.msg = msg
+        self.doc = doc
+        self.pos = pos
+        self.lineno = doc.count("\\n", 0, pos) + 1
+        self.colno = pos - doc.rfind("\\n", 0, pos)
+        where = (
+            "end of document"
+            if pos >= len(doc)
+            else f"line {self.lineno}, column {self.colno}"
+        )
+        ValueError.__init__(self, f"{msg} (at {where})")
 
 
-def load(fp: IO[bytes], /, *, parse_float: ParseFloat = float) -> dict[str, Any]:
-    """Parse TOML from a binary file object."""
+def load(__fp: IO[bytes], *, parse_float: ParseFloat = float) -> dict[str, Any]:
+    data = __fp.read()
     try:
-        s = fp.read().decode()
+        text = data.decode()
     except AttributeError:
         raise TypeError(
-            "File must be opened in binary mode, "
-            "e.g. use \`open('foo.toml', 'rb')\`"
+            "File must be opened in binary mode, e.g. use \`open('foo.toml', 'rb')\`"
         ) from None
-    return loads(s, parse_float=parse_float)
-
-
-def loads(s: str, /, *, parse_float: ParseFloat = float) -> dict[str, Any]:
-    """Parse TOML from a string."""
-    if not isinstance(s, str):
-        kind = type(s).__qualname__
-        raise TypeError(f"Expected str object, not '{kind}'")
-    src = s.replace("\\r\\n", "\\n")
-    pos, out, header = 0, Output(), ()
-    parse_float = make_safe_parse_float(parse_float)
-
-    while pos < len(src):  # one statement per pass
-        pos = skip_chars(src, pos, TOML_WS)
-        char = src[pos : pos + 1]
-        if char in KEY_INITIAL_CHARS:
-            pos = key_value_rule(src, pos, out, header, parse_float)
-        elif char == "[":
-            out.flags.finalize_pending()
-            array = src.startswith("[[", pos)
-            rule = create_list_rule if array else create_dict_rule
-            pos, header = rule(src, pos, out)
-        elif char not in ("", "\\n", "#"):
-            raise TOMLDecodeError("Invalid statement", src, pos)
-        pos = skip_comment(src, skip_chars(src, pos, TOML_WS))
-        if src[pos : pos + 1] not in ("", "\\n"):
-            msg = "Expected newline or end of document after a statement"
-            raise TOMLDecodeError(msg, src, pos)
-        pos += 1
-    return out.data.dict` },
+    return loads(text, parse_float=parse_float)` },
       'tqdm': { file: 'tqdm/std.py', real: true, root: 'tqdm-nano/', tree: '1tests/ 1tqdm/ 2contrib/ 3concurrent.py 2__init__.py 2notebook.py 2std.py 2utils.py 1pyproject.toml', nfile: 'tqdm/std.py',
         orig: `        def inner_generator(df_function='apply'):
             def inner(df, func, *args, **kwargs):
@@ -1499,7 +1486,7 @@ def loads(s: str, /, *, parse_float: ParseFloat = float) -> dict[str, Any]:
             Expanding.progress_apply = inner_generator()
         elif _Rolling_and_Expanding is not None:
             _Rolling_and_Expanding.progress_apply = inner_generator()`,
-        nano: `        def progress(df_function):
+        nano: `        def inner_generator(df_function='apply'):
             def inner(df, func, *args, **kwargs):
                 total = tqdm_kwargs.pop("total", getattr(df, 'ngroups', None))
                 if total is None:
@@ -1507,23 +1494,24 @@ def loads(s: str, /, *, parse_float: ParseFloat = float) -> dict[str, Any]:
                         total = df.size
                     elif isinstance(df, Series):
                         total = len(df)
-                    elif not isinstance(df, (Rolling, Expanding)):
+                    elif not isinstance(df, windows):
                         axis = kwargs.get('axis', 0)
-                        total = df.size // df.shape[{'index': 0, 'columns': 1}.get(axis, axis)]
+                        axis = {'index': 0, 'columns': 1}.get(axis, axis)
+                        total = df.size // df.shape[axis]
 
-                t = deprecated_t[0]
-                deprecated_t[0] = None
+                t, deprecated_t[0] = deprecated_t[0], None
                 if t is None:
                     t = cls(total=total, **tqdm_kwargs)
 
                 if args:
                     TqdmDeprecationWarning(
-                        "Except func, normal arguments are intentionally not supported by"
+                        "Except func, normal arguments are intentionally"
+                        " not supported by"
                         " \`(DataFrame|Series|GroupBy).progress_apply\`."
                         " Use keyword arguments instead.",
                         fp_write=getattr(t.fp, 'write', sys.stderr.write))
 
-                try:
+                try:  # pandas>=1.3.0,<3.0
                     from pandas.core.common import is_builtin_func
                 except ImportError:
                     is_builtin_func = getattr(df, '_is_builtin_func', lambda f: f)
@@ -1533,6 +1521,7 @@ def loads(s: str, /, *, parse_float: ParseFloat = float) -> dict[str, Any]:
                     pass
 
                 def wrapper(*args, **kwargs):
+                    # pandas may call func once more than there are rows: stop at the total
                     t.update(n=1 if not t.total or t.n < t.total else 0)
                     return func(*args, **kwargs)
 
@@ -1540,17 +1529,17 @@ def loads(s: str, /, *, parse_float: ParseFloat = float) -> dict[str, Any]:
                     return getattr(df, df_function)(wrapper, **kwargs)
                 finally:
                     t.close()
-
             return inner
 
-        for owners, methods in (
-                ((Series, SeriesGroupBy, DataFrameGroupBy), ('apply', 'map')),
-                ((DataFrame,), ('apply', 'map', 'applymap')),
-                ((GroupBy,), ('apply', 'aggregate', 'transform')),
-                ((Rolling, Expanding), ('apply',))):
-            for owner in owners:
-                for method in methods:
-                    setattr(owner, 'progress_' + method, progress(method))` }
+        for klass, functions in (
+                (Series, ('apply', 'map')), (SeriesGroupBy, ('apply', 'map')),
+                (DataFrame, ('apply', 'applymap', 'map')), (DataFrameGroupBy, ('apply', 'map')),
+                (Panel, ('apply',)), (PanelGroupBy, ('apply',)),
+                (GroupBy, ('apply', 'aggregate', 'transform')),
+                *((klass, ('apply',)) for klass in windows)):
+            if klass is not None:
+                for function in functions:
+                    setattr(klass, 'progress_' + function, inner_generator(function))` }
       /* codes:end */
     };
     /* hang(list, file): rows as they are drawn, from a list of depths and names. A row: d, its depth; n, its name; dir; par, the row it
