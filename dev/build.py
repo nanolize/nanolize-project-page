@@ -1,8 +1,7 @@
 """Build a standalone page from a page fragment: the document head round it.
 usage: python3 dev/build.py <fragment> <out> [title=nanolize] [theme-color=#050607] [description]      (dev/versions.py calls this)
 The description is the page's own (a result page says what it reports); without one it is the project page's.
-Every page asks search engines not to index it and sends no referrer (ROBOTS below): take those two lines out
-when the page is to be found."""
+Every page sends no referrer (REFERRER below). Until 12-06 it also asked search engines not to index it."""
 import base64, pathlib, re
 import sys
 root = pathlib.Path(__file__).resolve().parent.parent
@@ -19,12 +18,12 @@ head = re.sub(r'<meta name="claude:[^>]*>\s*', '', head)
 # bar: src/mark/icon.png, 64 pixels a side, made with the mark's own drawing.
 icon = 'data:image/png;base64,' + base64.b64encode((root / 'src' / 'mark' / 'icon.png').read_bytes()).decode()
 desc = sys.argv[5] if len(sys.argv) > 5 else 'nanolize rewrites a repository from scratch into a nano one. Half the tokens, and preserve all (selected) behaviors.'
-ROBOTS = '<meta name="robots" content="noindex, nofollow">\n<meta name="referrer" content="no-referrer">'
+REFERRER = '<meta name="referrer" content="no-referrer">'
 page = f'''<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-{ROBOTS}
+{REFERRER}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{TITLE}</title>
 <meta name="description" content="{desc}">

@@ -2,7 +2,7 @@
     <div class="wrap">
       <p class="chip"><i></i><a href="../../#repos">Demos</a><span>/</span>rea</p>
       <h1 class="h2 grad">Rewritten header functions read executables the same.</h1>
-      <p class="sub">rea is a reverse-engineering toolkit of a million lines. Asked for its core only, <i class="nz">nanolize</i> rewrote 72 modules of its domain and kernel layers, kept what they lean on and left the rest out: the kept files not counted, the repository's source has 99.2% fewer tokens. The nano code passes all 8 frozen check groups. Handed 26 released executables that no test uses, its functions that read ELF, PE and DOS MZ headers answer each one as the original's do.</p>
+      <p class="sub">rea is a reverse-engineering toolkit of a million lines. Asked for a selected scope, <i class="nz">nanolize</i> rewrote 72 modules of its domain and kernel layers, kept what they lean on and left the rest out: the kept files not counted, the repository's source has 99.2% fewer tokens. The nano code passes all 8 frozen check groups. Handed 26 released executables that no test uses, its functions that read ELF, PE and DOS MZ headers answer each one as the original's do.</p>
       <article class="case" data-reveal>
         <header>
           <div><h3>rea</h3><span class="m">Reverse-engineering toolkit, one CLI and MCP server</span></div>
@@ -15,7 +15,7 @@
             <div class="nano"><span class="k">nano</span><span class="track" style="--w:0.84%"><i></i></span><b>66,133 tokens</b></div>
           </div>
           <ul class="gate">
-            <li><span>Rewritten</span><b class="t">the domain core, 72 files</b></li>
+            <li><span>Rewritten</span><b class="t">domain and kernel, 72 files</b></li>
             <li><span>Kept as the original</span><b class="t">what it leans on, 102 files</b></li>
             <li><span>Behavior check groups pass</span><b>8 / 8</b></li>
           </ul>
@@ -134,14 +134,14 @@
   <section class="rsec" id="code" data-reveal>
     <div class="wrap">
       <div class="head">
-        <h2 class="h2 grad">The core of a million lines, written again.</h2>
-        <p class="lede">rea is a million lines. Asked for its core only, <i class="nz">nanolize</i> rewrote the domain and kernel layers, kept what they lean on, and left the applications around them out.</p>
+        <h2 class="h2 grad">A selected scope of a million lines, written again.</h2>
+        <p class="lede">rea is a million lines. Asked for a selected scope, <i class="nz">nanolize</i> rewrote the domain and kernel layers, kept what they lean on, and left the applications around them out.</p>
       </div>
       <div class="scroll">
         <table class="rt">
           <thead><tr><th scope="col">part of rea</th><th scope="col">in the nano repository</th><th scope="col">files</th><th scope="col">source lines</th></tr></thead>
           <tbody>
-            <tr><th scope="row">The domain core<span>the formats of executables, evidence, digests, limits</span></th><td data-l="in the nano repository"><span class="v"><b class="ok">rewritten</b></span></td><td data-l="files">64</td><td data-l="source lines"><span class="v"><b>8,018</b><i>10,259</i></span></td></tr>
+            <tr><th scope="row">The domain modules<span>the formats of executables, evidence, digests, limits</span></th><td data-l="in the nano repository"><span class="v"><b class="ok">rewritten</b></span></td><td data-l="files">64</td><td data-l="source lines"><span class="v"><b>8,018</b><i>10,259</i></span></td></tr>
             <tr><th scope="row">The kernel<span>small utilities</span></th><td data-l="in the nano repository"><span class="v"><b class="ok">rewritten</b></span></td><td data-l="files">8</td><td data-l="source lines"><span class="v"><b>123</b><i>157</i></span></td></tr>
             <tr><th scope="row">What they lean on<span>the other domain modules, process, file system and configuration helpers</span></th><td data-l="in the nano repository">kept as the original</td><td data-l="files">102</td><td data-l="source lines">22,564</td></tr>
             <tr><th scope="row">The rest<span>the analyses, the command line, the MCP server, the adapters of other tools</span></th><td data-l="in the nano repository">left out</td><td data-l="files">3,855</td><td data-l="source lines">971,136</td></tr>

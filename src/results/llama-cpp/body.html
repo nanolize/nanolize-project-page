@@ -1,8 +1,8 @@
   <section class="rhead">
     <div class="wrap">
       <p class="chip"><i></i><a href="../../#repos">Demos</a><span>/</span>llama.cpp</p>
-      <h1 class="h2 grad">A rewritten core of llama.cpp generates the same text.</h1>
-      <p class="sub">llama.cpp is C++ code. <i class="nz">nanolize</i> kept its core for x86 CPU and CUDA and rewrote the library's own source: the repository's source has 94.8% fewer tokens, files kept unchanged not counted. The nano code passes all 104 frozen behavior checks and all 9 performance criteria of the run, and answers 6 of 6 inputs tried here exactly as the original does.</p>
+      <h1 class="h2 grad">A rewritten llama.cpp library generates the same text.</h1>
+      <p class="sub">llama.cpp is C++ code. Asked for a selected scope, x86 CPU and CUDA, <i class="nz">nanolize</i> rewrote the library's own source: the repository's source has 94.8% fewer tokens, files kept unchanged not counted. The nano code passes all 104 frozen behavior checks and all 9 performance criteria of the run, and answers 6 of 6 inputs tried here exactly as the original does.</p>
       <article class="case" data-reveal>
         <header>
           <div><h3>llama.cpp</h3><span class="m">LLM inference in C and C++</span></div>
@@ -239,7 +239,7 @@ model: NULL</pre></div>
         <li><span class="m">cost of the run</span><span>$437.60</span></li>
         <li><span class="m">measured here with</span><span>gcc and g++ 11.4.0, CMake 4.4.5, Ninja 1.13.2, linux/x86-64; CPU only, AVX2</span></li>
         <li><span class="m">its own tests, run here</span><span>63 passed, 1 failed, on both</span></li>
-        <li><span class="m">note</span><span>This edition keeps the core for x86 CPU and CUDA. Written again: the library's own source, the files of <code>src/</code>. Kept as the original's bytes: ggml with its CPU and CUDA back ends, the model definitions and <code>common/</code>. Left out: other back ends, other processors, the tools, the server and the web UI.</span></li>
+        <li><span class="m">note</span><span>This edition keeps a selected scope: x86 CPU and CUDA. Written again: the library's own source, the files of <code>src/</code>. Kept as the original's bytes: ggml with its CPU and CUDA back ends, the model definitions and <code>common/</code>. Left out: other back ends, other processors, the tools, the server and the web UI.</span></li>
         <li><span class="m">note</span><span>Everything here ran on CPU with one small model (stories15M, 19 MB). The nano tree has no command-line tool, so both libraries were driven by one small program on the public header <code>llama.h</code>.</span></li>
       </ul>
       <p class="src"><a class="ln" href="https://github.com/ggml-org/llama.cpp" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#gh"/></svg>ggml-org/llama.cpp</a> at commit 115deee8. The nano code: <a class="ln" href="https://github.com/nanolize/llama.cpp-nano" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#gh"/></svg>nanolize/llama.cpp-nano</a>.</p>

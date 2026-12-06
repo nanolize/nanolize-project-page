@@ -2,7 +2,7 @@
     <div class="wrap">
       <p class="chip"><i></i><a href="../../#repos">Demos</a><span>/</span>React</p>
       <h1 class="h2 grad">A rewritten React runtime passes React's own tests.</h1>
-      <p class="sub">Asked for the core of React only, <i class="nz">nanolize</i> took the six packages of its runtime: react, react-dom, react-dom-bindings, react-reconciler, scheduler and shared. It rewrote them and kept the server and the other renderers as they were: the kept files not counted, the repository's source has 85.6% fewer tokens. The nano code passes all 52 frozen check groups and builds with React's own build. Every test of its packages was run afterwards on both: with three left-out parts put back, 6,815 of 6,826 cases give the original's result, and the other 11 test an entry of the scheduler that the nano code does not have.</p>
+      <p class="sub">Asked for a selected scope of React, <i class="nz">nanolize</i> took the six packages of its runtime: react, react-dom, react-dom-bindings, react-reconciler, scheduler and shared. It rewrote them and kept the server and the other renderers as they were: the kept files not counted, the repository's source has 85.6% fewer tokens. The nano code passes all 52 frozen check groups and builds with React's own build. Every test of its packages was run afterwards on both: with three left-out parts put back, 6,815 of 6,826 cases give the original's result, and the other 11 test an entry of the scheduler that the nano code does not have.</p>
       <article class="case" data-reveal>
         <header>
           <div><h3>React</h3><span class="m">The library for web and native user interfaces</span></div>
@@ -15,7 +15,7 @@
             <div class="nano"><span class="k">nano</span><span class="track" style="--w:14.38%"><i></i></span><b>372,833 tokens</b></div>
           </div>
           <ul class="gate">
-            <li><span>Rewritten</span><b class="t">6 core packages, 254 files</b></li>
+            <li><span>Rewritten</span><b class="t">6 runtime packages, 254 files</b></li>
             <li><span>Kept as the original</span><b class="t">what they run on, 656 files</b></li>
             <li><span>Behavior check groups pass</span><b>52 / 52</b></li>
           </ul>
@@ -124,7 +124,7 @@
     <div class="wrap">
       <div class="head">
         <h2 class="h2 grad">Six packages rewritten, the rest of the runtime kept.</h2>
-        <p class="lede">Asked for the core only, <i class="nz">nanolize</i> took the six packages of React's runtime. It kept what their tests and build load, and left the rest of the repository out.</p>
+        <p class="lede">Asked for a selected scope, <i class="nz">nanolize</i> took the six packages of React's runtime. It kept what their tests and build load, and left the rest of the repository out.</p>
       </div>
       <div class="scroll">
         <table class="rt">
